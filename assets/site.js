@@ -52,7 +52,7 @@
   const menu = get('menu');
   const nav = get('navigation');
   const header = document.querySelector('.bar');
-  const links = Array.from(nav.querySelectorAll('a'));
+  const links = [header.querySelector('.brand'), ...nav.querySelectorAll('a')];
   const sections = links.map(a => get(a.hash.slice(1)));
   function setMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
@@ -61,7 +61,7 @@
   menu.addEventListener('click', () => {
     const open = menu.getAttribute('aria-expanded') !== 'true';
     setMenu(open);
-    if (open) links[0].focus({preventScroll:true});
+    if (open) links[1].focus({preventScroll:true});
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && nav.classList.contains('open')) {
@@ -86,10 +86,10 @@
       if (sections[i].getBoundingClientRect().top <= line) active = i;
     }
     // Near the bottom, multiple anchors can have the same scroll position.
-    if (innerHeight + scrollY >= root.scrollHeight - 3 && scrollY > 0) {
+    if (innerHeight + scrollY >= root.scrollHeight - 3) {
       const target = links.findIndex(a => a.hash === location.hash);
       active = target > 0 && sections[target].getBoundingClientRect().top >= header.offsetHeight - 2
-        ? target : links.length - 1;
+        ? target : (scrollY > 0 ? links.length - 1 : 0);
     }
     links.forEach((a,i) => {
       if (active === i) a.setAttribute('aria-current','location');
