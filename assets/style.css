@@ -107,13 +107,18 @@ main {position:relative; isolation:isolate; padding-bottom:var(--top)}
 }
 .avatar {border-radius:50%; margin:auto; width:116px}
 .handle {display:inline-flex; align-items:center; gap:9px; font-size:19px; line-height:1.6; color:var(--ink); font-weight:700; margin-top:17px}
+.signature {margin-top:7px; color:var(--muted); font-size:14px; line-height:1.55; letter-spacing:.08em}
+html[lang=en] .signature {font-size:16px; letter-spacing:0; font-style:italic}
 .facts {
   display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:start;
-  row-gap:15px; margin-top:23px; padding:22px 0; border-block:1px dashed var(--faint);
+  row-gap:15px; margin-top:20px; padding:22px 0; border-block:1px dashed var(--faint);
   color:var(--body); text-align:left; font-size:15px; line-height:1.5;
 }
 .facts dt,.school {display:flex; align-items:flex-start}
-.facts dt {gap:10px; font-weight:600; color:var(--ink)}
+.facts dt {font-weight:600; color:var(--ink)}
+.facts dt .ico {margin-inline-end:10px}
+html[lang=zh-CN] .facts dt span:first-of-type {flex:1; text-align-last:justify}
+html[lang=zh-CN] .city {word-spacing:.55em}
 html[lang=en] .facts dd {text-wrap:balance}
 .facts .ico {height:1.5em; color:var(--muted)}
 .school {gap:5px; width:fit-content; max-width:100%}
@@ -246,14 +251,14 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .intro-text {padding-left:0}
   h1 {font-size:min(8.5vw,68px)}
   .profile {position:static; display:grid; grid-template-columns:1fr auto; align-items:center; padding:20px 25px; column-gap:16px}
-  .identity {display:flex; align-items:center; gap:16px; text-align:left}
-  .avatar {width:63px; margin:0; flex-shrink:0}
-  .handle {margin:0; font-size:18px}
+  .identity {display:grid; grid-template-columns:auto 1fr; column-gap:16px; text-align:left}
+  .avatar {width:63px; margin:0; grid-row:1/3}
+  .handle {margin:0; font-size:18px; justify-self:start; align-self:end}
+  .signature {margin-top:2px; align-self:start}
   #email {font-size:15px}
   .email-row {grid-area:1/2; margin:0; gap:9px}
   .facts {grid-column:1/-1; row-gap:11px; margin-top:16px; padding:17px 0 0; border-bottom:0}
-  .facts dt {gap:9px}
-  .facts dt .ico {width:18px}
+  .facts dt .ico {width:18px; margin-inline-end:9px}
   .block {margin-top:34px}
   .section-title {font-size:20px; margin-bottom:16px}
   .entry-content {gap:6px 9px}
@@ -278,14 +283,16 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .flight {top:45%; width:40%; right:-1.5%}
   .profile {grid-template-columns:auto minmax(0,1fr); padding:17px 19px; column-gap:15px}
   .identity {display:contents}
-  .avatar {width:61px; grid-column:1; grid-row:1/3}
-  .handle {font-size:17px; justify-self:start; gap:7px}
+  .avatar {width:61px; grid-column:1; grid-row:1/4}
+  .handle {font-size:17px; gap:7px}
+  .signature {grid-area:2/2; margin-top:1px; font-size:13px}
+  html[lang=en] .signature {font-size:15px}
   .handle .ico,#email .ico {width:16px; height:16px}
-  .email-row {grid-area:2/2; align-items:center; gap:3px}
+  .email-row {grid-area:3/2; align-items:center; gap:3px}
   #email {gap:7px}
   #copy {width:32px; height:32px}
   .facts {row-gap:10px; margin-top:12px; padding-top:14px}
-  .facts dt {gap:8px}
+  .facts dt .ico {margin-inline-end:8px}
   .section-title {font-size:19px; gap:12px}
   .block {margin-top:29px}
   .topics {grid-template-columns:1fr 1fr; padding-block:19px; row-gap:28px; position:relative}
@@ -313,7 +320,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
 @media (max-width:410px) {
   .profile {padding:14px; column-gap:11px}
   .avatar {width:52px}
-  .facts dt {gap:6px}
+  .facts dt .ico {margin-inline-end:6px}
   .handle {font-size:16px}
   .entry {gap:10px; padding-inline:15px}
   .interests .panel {padding-inline:16px}

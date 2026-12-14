@@ -17,7 +17,7 @@
       if (localStorage.getItem('lw.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=6">
   <noscript><style>.tools,#copy {display:none}</style></noscript>
   <script src="assets/site.js?v=4" defer></script>
 </head>
@@ -28,7 +28,6 @@
     </symbol>
     <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
-    <symbol id="i-id" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16a3.5 3.5 0 0 1 7 0m2-6h5m-5 4h3"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0V3Zm0 2H2v1a6 6 0 0 0 5.5 6M18 5h4v1a6 6 0 0 1-5.5 6M12 14v3m-4 4c3-1 4-3 4-4 0 1 1 3 4 4M6 21h12"/></symbol>
     <symbol id="i-certificate" viewBox="0 0 24 24"><path d="M9 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1M6 7h12M6 11h3"/><circle cx="14" cy="13" r="3.5"/><path d="m11.5 15.5-.8 6 3.3-2 3.3 2-.8-6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
@@ -77,23 +76,22 @@
         <div class="identity">
           <img class="avatar" src="assets/initials.svg" width="116" height="116" alt="">
           <a class="handle" lang="en" href="https://github.com/indreamsafish" target="_blank" rel="noopener noreferrer" aria-label="GitHub @indreamsafish"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>@indreamsafish</a>
+          <p class="signature" data-en="Never forget why you started">不要忘记为何而出发</p>
         </div>
         <dl class="facts">
-          <dt><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><span data-en="School:">学校：</span></dt>
+          <dt><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><span data-en="School">学校</span><span data-en=":">：</span></dt>
           <dd>
             <a class="school" href="https://www.uestc.edu.cn/" target="_blank" rel="noopener noreferrer">
               <span data-en="University of Electronic Science and Technology of China">电子科技大学</span>
               <svg class="ico" aria-hidden="true"><use href="#i-up-right"/></svg>
             </a>
           </dd>
-          <dt><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Major:">专业：</span></dt>
+          <dt><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Major">专业</span><span data-en=":">：</span></dt>
           <dd data-en="Computer Science and Technology">计算机科学与技术</dd>
-          <dt><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span data-en="Cohort:">年级：</span></dt>
+          <dt><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span data-en="Cohort">年级</span><span data-en=":">：</span></dt>
           <dd data-en="2024 (undergraduate)">2024 级本科生</dd>
-          <dt><svg class="ico" aria-hidden="true"><use href="#i-id"/></svg><span data-en="Party:">政治面貌：</span></dt>
-          <dd data-en="Member of the Communist Party of China">中共党员</dd>
-          <dt><svg class="ico" aria-hidden="true"><use href="#i-location"/></svg><span data-en="City:">所在城市：</span></dt>
-          <dd data-en="Chengdu, China">成都</dd>
+          <dt><svg class="ico" aria-hidden="true"><use href="#i-location"/></svg><span data-en="City">所在城市</span><span data-en=":">：</span></dt>
+          <dd class="city" data-en="Chengdu, Sichuan, China">四川 成都</dd>
         </dl>
         <div class="email-row">
           <a id="email" lang="en" href="mailto:wanglong0832@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>wanglong0832@gmail.com</span></a>
