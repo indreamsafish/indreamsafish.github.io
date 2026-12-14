@@ -1,6 +1,6 @@
 @font-face {
   font-family:"WenKai";
-  src:url("wenkai-zh.woff") format("woff");
+  src:url("wenkai-zh.woff?v=2") format("woff");
   font-weight:400;
   font-display:swap;
 }
@@ -28,7 +28,9 @@
   scroll-padding-top: calc(var(--bar-h) + 27px);
   --latin: "Times New Roman", Times, "Liberation Serif", "Noto Serif";
   --roman: var(--latin), serif;
-  font-family: var(--latin), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", serif;
+  --headings: var(--latin), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", serif;
+  --kai: var(--latin),"KaiTi","楷体","Kaiti SC","STKaiti","KaiTi_GB2312","WenKai",serif;
+  font-family: var(--headings);
   color: var(--ink);
   background: var(--page);
   -webkit-text-size-adjust: 100%;
@@ -70,7 +72,7 @@ a:focus-visible,button:focus-visible {outline:3px solid var(--blue); outline-off
 
 /* 中文正文与签名 · 导航和栏目标题沿用页面默认字体 */
 :is(.panel,.hello,.skip):lang(zh-CN) {
-  font-family:var(--latin),"KaiTi","楷体","Kaiti SC","STKaiti","KaiTi_GB2312","WenKai",serif;
+  font-family:var(--kai);
 }
 :is(.facts,.role,.entry p,.skip):lang(zh-CN) {font-size:19px}
 :is(h3,.hobby):lang(zh-CN) {font-size:clamp(19px,18px + .25vw,21px)}
@@ -229,9 +231,13 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
 .entry {display:flex; align-items:flex-start; gap:18px; padding:24px 29px}
 .entry.panel + .entry.panel {margin-top:16px}
 .honors-list {padding-inline:clamp(16px,2vw,29px)}
-.honors-list .entry {align-items:center; padding:17px 0}
+.honors-list .entry {position:relative; align-items:center; padding:17px 0}
 .honors-list .entry + .entry {border-top:1px solid var(--edge)}
 .honors-list h3 {text-wrap:balance}
+.award-link {display:flex; align-items:center; gap:7px; width:fit-content}
+.award-link::after {content:""; position:absolute; inset:0}
+.award-link .ico {width:16px; height:16px; color:var(--blue); stroke-width:2; transition:transform .2s}
+.award-link:is(:hover,:focus-visible) .ico {transform:translate(2px,-2px)}
 .emblem {width:44px; height:44px; display:grid; place-items:center; flex:none; color:var(--blue); background:var(--soft); border-radius:14px}
 .emblem .ico {width:22px; height:22px}
 .award {background:#fff3db; color:#b3620b}
@@ -379,6 +385,7 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   html[lang=en] .brand {font-size:15px; line-height:1.12}
   .role {margin-left:0; display:block; margin-top:2px}
   #honors .entry-content {grid-template-columns:1fr; gap:3px}
+  .award-link .ico {position:absolute; right:0; bottom:22px}
   /* Let the Chinese description use the full card width below the icon. */
   #experience:lang(zh-CN) .entry {display:grid; grid-template-columns:auto minmax(0,1fr); row-gap:5px}
   #experience:lang(zh-CN) .emblem {grid-row:span 2}

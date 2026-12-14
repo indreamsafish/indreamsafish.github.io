@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 268" fill="none">
+  <!-- The eaves shade both rows of south-facing windows. -->
+  <defs>
+    <g id="window">
+      <path d="M0 0H36V39H0Z" fill="#f7fbff"/>
+      <path d="M5 5H31V39H5Z" fill="#abd4ff" stroke-width="1.6"/>
+      <path d="M6 6H30V17L6 23Z" fill="#76a7ed" stroke="none"/>
+      <path d="M8 33L18 23M11 37L27 21" stroke="white" stroke-width="2.5"/>
+      <path d="M18 5V39" stroke-width="1.6"/>
+    </g>
+    <g id="floor">
+      <use href="#window"/>
+      <use href="#window" x="45"/>
+      <use href="#window" x="90"/>
+      <use href="#window" x="135"/>
+    </g>
+    <g id="shade">
+      <path d="M-24 0H183L166 11H-41Z" fill="#fff6db"/>
+      <path d="M-41 11H166V17H-41Z" fill="#ffbc60"/>
+      <path d="M166 11L183 0V6L166 17Z" fill="#f3963e"/>
+    </g>
+    <g id="tree">
+      <path d="M-20-44C-19-61-9-83 0-83S19-61 20-44Q23-21 0-20Q-23-21-20-44Z" fill="#8fc6ff"/>
+      <path d="M0-60V0M0-31L10-42M0-40L-7-48"/>
+    </g>
+  </defs>
+  <path d="M58 224C62 119 135 41 242 36S419 116 423 216" stroke="#638ed4" stroke-dasharray="5 10" stroke-linecap="round" stroke-width="2"/>
+  <circle cx="353" cy="74" r="52" fill="#ffd17d"/>
+  <path d="M307 98Q357 105 399 97Q386 125 353 126Q325 125 307 98" fill="#ffbf66"/>
+  <g stroke="#f1a349" stroke-width="3" stroke-linecap="round">
+    <path d="M401 29L409 21M414 50L426 46M380 14L383 5"/>
+  </g>
+  <path fill="#fff" d="M24 110Q27 98 43 98Q48 84 64 86C70 59 117 55 123 89Q146 87 149 102Q166 101 169 110ZM363 131Q365 122 379 122Q383 109 397 112C404 91 435 92 440 118Q455 116 459 131Z"/>
+  <path d="M47 119H85M94 119H101M418 140H447" stroke="#8bb3ea" stroke-linecap="round" stroke-width="2"/>
+  <g stroke="#214574" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M125 104H326V237H125Z" fill="#fffdf7"/>
+    <path d="M326 104L373 83V214L326 237Z" fill="#aacdfd"/>
+    <path d="M119 98L170 74H381L331 98Z" fill="#f7fbff"/>
+    <path d="M119 98H331V108H119Z" fill="#fff"/>
+    <path d="M331 98L381 74V84L331 108Z" fill="#88b4f6"/>
+    <path d="M340 127L359 118V150L340 159ZM340 184L359 175V207L340 216Z" fill="#5486d1" stroke-width="2"/>
+    <g stroke-width="2.1">
+      <use href="#floor" x="140" y="126"/>
+      <use href="#floor" x="140" y="184"/>
+      <use href="#shade" x="140" y="107"/>
+      <use href="#shade" x="140" y="165"/>
+    </g>
+    <path d="M126 227H326L373 205" stroke-width="1.7"/>
+    <use href="#tree" transform="translate(88 237) scale(1.13)"/>
+    <use href="#tree" transform="translate(398 236) scale(.81)"/>
+    <path d="M35 237H435M17 237H23M446 237H455"/>
+    <path d="M111 247H171M282 247H372M70 247H99" stroke="#7b9ecf" stroke-width="2"/>
+  </g>
+</svg>

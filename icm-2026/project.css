@@ -1,0 +1,101 @@
+/* This page shares the homepage's paper background, controls and fonts. */
+.container {max-width:1100px}
+.project-head {
+  display:grid; grid-template-columns:1.55fr 1fr; align-items:center;
+  gap:30px; padding:clamp(21px,2.5vw,40px) 0 30px;
+}
+.hello {color:var(--blue)}
+h1 {margin-block:16px 22px; font-size:clamp(36px,4.2vw,56px); line-height:1.2; white-space:normal; text-wrap:balance}
+h1:lang(zh-CN) {letter-spacing:.035em}
+.byline,.prize {display:flex; align-items:center}
+.byline {gap:15px; color:var(--body); font-size:18px; flex-wrap:wrap}
+.byline:lang(zh-CN) {font-family:var(--kai); font-size:20px}
+.prize {gap:8px; font-weight:700; color:var(--ink)}
+.prize .ico {color:#bb6412; width:23px; height:23px}
+.prize + span {border-left:1px solid var(--faint); padding-left:16px; line-height:1.1}
+.campus {width:100%; max-width:410px; justify-self:center}
+[data-theme=dark] .campus {filter:saturate(.85) brightness(.9)}
+[data-theme=dark] .prize .ico {color:#ffbf68}
+
+/* Problem, solution and results */
+.project-body {display:grid; grid-template-columns:1.55fr 1fr; gap:30px; align-items:start}
+.panel {padding:clamp(22px,2.5vw,34px)}
+.panel p {font-size:18px; line-height:1.58; color:var(--body); text-wrap:pretty}
+.panel p:lang(zh-CN) {font-size:19px; line-height:1.74}
+.panel p + p {margin-top:12px}
+.study section + section {margin-top:24px; border-top:1px dashed var(--faint); padding-top:22px}
+.row {display:flex; align-items:center; gap:16px; margin:-6px 0 9px}
+.section-title {
+  flex:1; margin:0;
+  font-family:var(--headings);
+}
+.doc-link {display:inline-flex; gap:6px; align-items:center; min-height:42px; color:var(--blue); font-size:17px; font-weight:600}
+.doc-link:lang(zh-CN) {font-size:18px}
+.doc-link .ico {width:16px; height:16px; stroke-width:2}
+a.doc-link:hover span,.certificate:hover .doc-link span {text-decoration:underline; text-underline-offset:4px}
+.certificate {display:block; margin:24px auto -9px; color:var(--blue); text-align:center; width:min(100%,420px)}
+.certificate img {width:100%; border:1px solid var(--edge); border-radius:8px; box-shadow:var(--shadow)}
+.certificate:hover img {border-color:var(--blue)}
+.certificate .doc-link {margin-top:10px}
+
+/* Both bars start at zero and use the same scale. */
+.comparison {background:var(--soft); padding:16px 20px; margin:22px 0 0; border-radius:12px; font-size:17px}
+.comparison:lang(zh-CN) {font-size:18px}
+.comparison figcaption {display:flex; justify-content:space-between; align-items:baseline; gap:2px 12px; flex-wrap:wrap; font-weight:600}
+.comparison figcaption span {text-wrap:balance}
+.comparison strong {color:var(--blue); white-space:nowrap}
+.bars {display:grid; align-items:center; grid-template-columns:auto 1fr auto; gap:6px 15px; color:var(--body); margin-top:9px}
+.bars i {display:block; height:10px; border-radius:0 5px 5px 0; background:#8a9fbf}
+.bars i + span {font-size:16px; text-align:right}
+.bars i:last-of-type {background:var(--blue)}
+@media (max-width:1000px) {
+  .project-head,.project-body {grid-template-columns:1.45fr 1fr; gap:20px}
+  .panel {padding:21px}
+  .byline:lang(zh-CN) {font-size:18px}
+  .byline {gap:10px}
+  .prize + span {padding-left:11px}
+  .row {gap:9px}
+  .section-title {gap:12px}
+  .comparison {padding:14px 16px}
+}
+@media (max-width:900px) {
+  .project-head {grid-template-columns:1.8fr 1fr; padding-block:32px}
+  .byline:lang(zh-CN) {font-size:17px}
+  .project-body {grid-template-columns:1fr}
+  .panel {padding:26px}
+  .certificate {max-width:380px}
+}
+@media (max-width:680px) {
+  .project-head {display:block; position:relative; padding:30px 0 22px}
+  .project-head > div {position:relative; z-index:1}
+  h1 {font-size:clamp(27px,5.75vw,38px); max-width:65%; margin:11px 0 16px}
+  h1:lang(en) {font-size:clamp(28px,6.5vw,42px); line-height:1.04}
+  .campus {position:absolute; top:25px; width:35%; right:0}
+  .byline {font-size:16px; gap:7px}
+  .prize {gap:5px}
+  .prize .ico {width:18px; height:18px}
+  .prize + span {padding-left:8px}
+  .panel {padding:21px}
+  .panel p:lang(zh-CN) {font-size:18px}
+  .project-body {gap:18px}
+  .row {margin:-7px 0 5px}
+  .study section + section {margin-top:19px; padding-top:18px}
+  .bars {column-gap:10px}
+  .comparison {padding:14px; margin-top:18px}
+  .comparison:lang(zh-CN) {font-size:17px}
+  .certificate {margin-top:17px}
+}
+@media (max-width:395px) {
+  .hello:lang(zh-CN) {font-size:clamp(16px,4.8vw,19px); letter-spacing:.015em}
+  .byline:lang(zh-CN) {font-size:16px}
+  .panel {padding-inline:17px}
+  .doc-link:lang(zh-CN) {font-size:17px}
+  .byline {gap:2px 6px}
+  .prize + span {padding-left:7px}
+}
+@media (max-width:380px) {
+  .campus {width:30%; top:29px}
+  h1:lang(zh-CN) {font-size:min(27px,7.9vw); max-width:70%}
+  .prize + span {border-left:none; padding-left:23px; flex-basis:100%}
+  .comparison {padding:11px}
+}

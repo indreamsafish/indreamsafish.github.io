@@ -17,9 +17,9 @@
       if (localStorage.getItem('lw.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=12">
+  <link rel="stylesheet" href="assets/style.css?v=13">
   <noscript><style>.tools,#copy {display:none}</style></noscript>
-  <script src="assets/site.js?v=12" defer></script>
+  <script src="assets/site.js?v=13" defer></script>
 </head>
 <body>
   <!-- 中文直接写在标签内，英文写在同一标签的 data-en 中。插图定义放在页面末尾。 -->
@@ -148,7 +148,10 @@
             <li class="entry">
               <span class="emblem award"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
               <div class="entry-content">
-                <h3 data-en="ICM · Meritorious Winner">美国大学生数学建模竞赛 M 奖</h3>
+                <a class="award-link" href="icm-2026/index.html" aria-label="美国大学生数学建模竞赛 M 奖，查看赛题、论文与证书" data-label="ICM · Meritorious Winner — view the problem, paper and certificate">
+                  <h3 data-en="ICM · Meritorious Winner">美国大学生数学建模竞赛 M 奖</h3>
+                  <svg class="ico" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
                 <time class="meta" datetime="2026-05" data-en="May 2026">2026 年 5 月</time>
               </div>
             </li>

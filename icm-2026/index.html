@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f8fc">
+  <title data-en="Passive Solar Shading · 2026 ICM Problem E · Long Wang">被动式建筑遮阳 · 2026 美赛 E 题 · Long Wang</title>
+  <meta name="description" content="Long Wang 所在的 2620069 队获 2026 年美赛 ICM E 题 M 奖。查看被动式建筑遮阳的建模方案、论文全文、获奖证书和官方名单。">
+  <meta property="og:title" content="被动式建筑遮阳 · 2026 美赛 E 题 · Long Wang">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://indreamsafish.github.io/icm-2026/">
+  <link rel="canonical" href="https://indreamsafish.github.io/icm-2026/">
+  <link rel="icon" href="../assets/icon.svg?v=2" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('lw.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../assets/style.css?v=13">
+  <link rel="stylesheet" href="project.css?v=1">
+  <noscript><style>.tools {display:none}</style></noscript>
+  <script src="../assets/site.js?v=13" defer></script>
+</head>
+<body>
+  <a class="skip" href="#problem" data-en="Skip to the problem">跳到赛题</a>
+  <header class="bar">
+    <div class="container bar-inner">
+      <a class="brand" href="../index.html#honors">
+        <img src="../assets/icon.svg?v=2" width="44" height="36" alt="">
+        <span data-en="Back to homepage">返回主页</span>
+      </a>
+      <div class="tools">
+        <div class="language" role="group" aria-label="语言" data-label="Language">
+          <button id="chinese" type="button" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
+          <span aria-hidden="true">/</span>
+          <button id="language" type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <button id="theme" type="button" class="square" aria-label="深色模式" data-label="Dark mode" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="paper" aria-hidden="true"></div>
+    <div class="container">
+      <header class="project-head">
+        <div>
+          <p class="hello" data-en="2026 ICM · Problem E">2026 美赛 · ICM E 题</p>
+          <h1 data-en="Passive Solar Shading">被动式建筑遮阳</h1>
+          <div class="byline">
+            <span class="prize">
+              <svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg>
+              <span data-en="Meritorious Winner">M 奖（Meritorious Winner）</span>
+            </span>
+            <span data-en="Team 2620069">队号 2620069</span>
+          </div>
+        </div>
+        <img class="campus" src="../assets/icm-campus.svg" width="480" height="268" alt="">
+      </header>
+
+      <div class="project-body">
+        <div class="panel study">
+          <section id="problem" aria-labelledby="problem-heading">
+            <div class="row">
+              <h2 id="problem-heading" class="section-title" data-en="The problem">赛题</h2>
+              <a class="doc-link" href="https://www.contest.comap.com/undergraduate/contests/mcm/contests/2026/problems/2026_ICM_Problem_E.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">
+                <span data-en="Problem PDF">查看原题</span>
+                <svg class="ico" aria-hidden="true"><use href="#i-up-right"/></svg>
+              </a>
+            </div>
+            <p data-en="How can a classroom keep out the summer sun and still let in winter warmth? The brief asks us to retrofit teaching buildings on two fictional campuses, one hot and one cold, and design shading for a new student center.">同一扇窗，怎样在夏天挡住烈日，又在冬天让阳光照进教室？题目要求为两所气候迥异的虚拟大学改造教学楼，并为其中一所大学即将新建的学生活动中心设计遮阳方案。</p>
+          </section>
+
+          <section id="solution" aria-labelledby="solution-heading">
+            <div class="row">
+              <h2 id="solution-heading" class="section-title" data-en="Our approach">我们的方案</h2>
+              <a class="doc-link" href="paper.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="论文全文，英文 PDF，27 页，约 12 MB" data-label="Full paper, PDF, 27 pages, 12 MB">
+                <span data-en="Full paper">论文全文</span>
+                <svg class="ico" aria-hidden="true"><use href="#i-up-right"/></svg>
+              </a>
+            </div>
+            <p data-en="Classrooms, offices and corridors have different lighting needs. We used NSGA-II to compare shading designs for daylight, thermal comfort and energy use, then ranked the options for each space with TOPSIS.">教室、办公室和走廊对光照的需求各不相同。我们用 NSGA-II 算法找出兼顾采光、热舒适度和能耗的候选方案，再用 TOPSIS 为每类空间选出合适的遮阳板尺寸和安装位置。</p>
+            <p data-en="Our model favored deeper overhangs at warm Sungrove. At cold Borealis, a larger gap above the window lets more winter sun reach the floor, which stores heat during the day and releases it at night.">在炎热的 Sungrove，我们让遮阳板向外伸得更远。在寒冷的 Borealis，我们加大遮阳板与窗顶的间距，让冬日阳光照进室内，使地板白天蓄热、夜间放热。</p>
+            <figure class="comparison">
+              <figcaption>
+                <span data-en="Modeled annual thermal load at Sungrove">Sungrove 教学楼年热负荷模拟值</span>
+                <strong data-en="About 24% lower">降低约 24%</strong>
+              </figcaption>
+              <div class="bars">
+                <span data-en="Baseline">改造前</span>
+                <i aria-hidden="true"></i>
+                <span lang="en">554 MWh</span>
+                <span data-en="Redesign">改造后</span>
+                <i aria-hidden="true" style="width:calc(422 / 554 * 100%)"></i>
+                <span lang="en">422 MWh</span>
+              </div>
+            </figure>
+          </section>
+        </div>
+
+        <section id="results" class="panel results" aria-labelledby="results-heading">
+          <div class="row">
+            <h2 id="results-heading" class="section-title" data-en="Results">获奖情况</h2>
+            <a class="doc-link" href="https://contest.comap.com/undergraduate/contests/mcm/contests/2026/results/2026_ICM_Problem_E_Results.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="查看 COMAP 官方报告，首页有 E 题获奖统计" data-label="Official results from COMAP, Problem E statistics on page 1">
+              <span data-en="Official results">官方报告</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-up-right"/></svg>
+            </a>
+          </div>
+          <p data-en="Of the 1,649 teams that chose Problem E in 2026, 117 earned the Meritorious Winner designation (7.1%).">2026 年共有 1,649 支队伍选择 E 题，其中 117 支获得 M 奖，约占 7.1%。</p>
+          <a class="certificate" href="certificate.png" target="_blank" rel="noopener noreferrer" aria-label="放大查看获奖证书，队友和指导老师的姓名已遮挡" data-label="Enlarge award certificate. Teammates’ and advisor’s names are hidden.">
+            <img src="certificate.png" width="1980" height="1530" alt="">
+            <span class="doc-link">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+              <span data-en="Enlarge certificate">放大查看获奖证书</span>
+            </span>
+          </a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0V3Zm0 2H2v1a6 6 0 0 0 5.5 6M18 5h4v1a6 6 0 0 1-5.5 6M12 14v3m-4 4c3-1 4-3 4-4 0 1 1 3 4 4M6 21h12"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14.3A9.2 9.2 0 0 1 9.7 3.2a9 9 0 1 0 11 11.1Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  </svg>
+</body>
+</html>

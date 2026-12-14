@@ -222,7 +222,7 @@
 
   initLanguage();
   initTheme();
-  initMenu();
+  if (nav && get('menu')) initMenu();
   initEmailCopy();
-  initScroll();
+  if (nav && get('reading-progress')) initScroll();
 })();
