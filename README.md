@@ -1,0 +1,59 @@
+# Long Wang 的个人主页
+
+[访问主页](https://indreamsafish.github.io/) · [打开主页源码](index.html)
+
+## 更新资料
+
+直接编辑 `index.html`。中文写在标签之间，英文写在同一标签的 `data-en` 属性里。保存后，用浏览器打开这个文件就能预览，无需构建。
+
+| 想改什么 | 在文件中搜索 | 怎么改 |
+| --- | --- | --- |
+| 签名、学校、专业、年级和城市 | `id="contact"` | 修改中英文。学校的中文网址在 `href`，英文网址在 `data-href-en`。 |
+| 联系方式 | `id="email"` 或 `class="handle"` | 同步更新链接地址和显示文字。 |
+| 研究方向 | `id="research"` | 复制完整的 `<li class="topic">` 区块，修改中英文和图标。 |
+| 实习 | `id="experience"` | 复制一个完整的 `<article>…</article>`，把最新经历放在前面。 |
+| 荣誉 | `id="honors"` | 复制一个完整的 `<li class="entry">`，更新奖项和时间。使用 `<time>` 时也要改 `datetime`。 |
+| 技能和爱好 | `id="skills"` 或 `id="hobbies"` | 每个技能占一个 `<li>`。爱好文字在 `data-en` 所在的 `<span>` 中。 |
+
+学校、年级或研究方向变动时，也检查文件开头的 `description` 和 `og:description`，这两项会用于链接摘要。
+
+## 新增栏目
+
+在 `id="navigation"` 内加一个链接，按正文顺序排列。链接的 `href` 应对应新栏目的唯一 `id`。例如，下面的链接可以和新的项目栏目配对。
+
+```html
+<a href="#projects" data-en="Projects">项目</a>
+```
+
+把对应的 `section` 放到正文中，例如放在 `id="honors"` 所在的整段之后、`class="interests"` 之前。导航高亮和滚动动效会自动识别。
+
+```html
+<section id="projects" class="block" aria-labelledby="projects-title">
+  <h2 class="section-title" id="projects-title" data-en="Projects">项目</h2>
+  <article class="entry panel">
+    <div class="entry-content">
+      <h3 data-en="Project name">项目名</h3>
+      <p data-en="A short description.">项目简介。</p>
+    </div>
+  </article>
+</section>
+```
+
+## 预览与发布
+
+- 分别检查中英文、浅色和深色模式，再缩窄窗口确认文字没有被截断。将修改推送到 `main` 后，GitHub Pages 会自动发布。
+- 中文字号集中在 [样式表](assets/style.css) 的“中文正文与签名”区块。语言、主题、菜单、复制邮箱和滚动效果在 [交互脚本](assets/site.js) 中。修改样式或脚本后，递增 `index.html` 中对应的 `?v=` 版本号，避免浏览器沿用旧文件。
+- 网页优先使用系统楷体。`assets/wenkai-zh.woff` 是为缺少楷体的设备保留的精简字库。新增的字如果在手机上显示成其他字体，可用下面的方法补齐。
+
+<details>
+<summary>可选 · 更新备用字库</summary>
+
+将 [霞鹜文楷](https://github.com/lxgw/LxgwWenKai) 的 `LXGWWenKai-Regular.ttf` 放到仓库的上一级目录。在装有 FontTools 的 Python 环境中，从仓库根目录运行下面的命令。`--text` 补充了脚本中的邮箱复制提示。
+
+```sh
+python -m fontTools.subset ../LXGWWenKai-Regular.ttf --text-file=index.html --text=邮箱已复制请手动复制选中的邮箱 --flavor=woff --no-hinting --output-file=assets/wenkai-zh.woff
+```
+
+仅提交网页字库和对应的 [字体许可](assets/OFL-WenKai.txt)。更新字库时可以给样式表中的字库地址加版本号，并同步递增样式表版本。
+
+</details>

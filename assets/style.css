@@ -51,11 +51,6 @@
 }
 *,*::after,*::before {box-sizing:border-box}
 [lang=en] {font-family:var(--roman)}
-/* Keep the navigation and section headings in their original typeface. */
-:is(.panel,.hello,.skip):lang(zh-CN) {
-  font-family:var(--latin),"KaiTi","楷体","Kaiti SC","STKaiti","KaiTi_GB2312","WenKai",serif;
-}
-:is(.facts,.role,.entry p,.skip):lang(zh-CN) {font-size:19px}
 body,h1,h2,h3,p,ul,dl,dd {margin:0}
 body {line-height:1.55}
 ul {list-style:none; padding:0}
@@ -72,6 +67,43 @@ a:focus-visible,button:focus-visible {outline:3px solid var(--blue); outline-off
 .skip:focus {top:18px}
 .square {display:inline-grid; width:40px; height:40px; place-items:center; border-radius:50%}
 .square:hover {color:var(--blue); background:var(--soft)}
+
+/* 中文正文与签名 · 导航和栏目标题沿用页面默认字体 */
+:is(.panel,.hello,.skip):lang(zh-CN) {
+  font-family:var(--latin),"KaiTi","楷体","Kaiti SC","STKaiti","KaiTi_GB2312","WenKai",serif;
+}
+:is(.facts,.role,.entry p,.skip):lang(zh-CN) {font-size:19px}
+:is(h3,.hobby):lang(zh-CN) {font-size:clamp(19px,18px + .25vw,21px)}
+.meta:lang(zh-CN) {font-size:18px}
+.hello:lang(zh-CN) {font-size:clamp(22px,1.5vw + 3px,25px)}
+#notice:lang(zh-CN) {font-size:16px}
+html[lang=zh-CN] .signature {
+  font-size:20px; letter-spacing:.055em; line-height:1.45; font-weight:400;
+  color:color-mix(in srgb,var(--body) 72%,var(--blue));
+}
+@media (max-width:1160px) {
+  .meta:lang(zh-CN) {font-size:17px}
+}
+@media (max-width:900px) {
+  html[lang=zh-CN] .signature {font-size:19px}
+}
+@media (max-width:680px) {
+  html[lang=zh-CN] .signature {font-size:18px}
+  .hello:lang(zh-CN) {font-size:19px}
+}
+@media (max-width:440px) {
+  .entry p:lang(zh-CN) {text-indent:2em; letter-spacing:.015em}
+}
+@media (max-width:410px) {
+  .entry p:lang(zh-CN) {font-size:clamp(18px,5vw,19px)}
+}
+@media (max-width:365px) {
+  .meta:lang(zh-CN) {font-size:16px}
+  .entry p:lang(zh-CN) {letter-spacing:-.015em}
+}
+@media (max-width:340px) {
+  .profile .facts:lang(zh-CN) {font-size:18px}
+}
 
 /* Navigation */
 .bar {position:sticky; top:0; background:var(--bar); backdrop-filter:blur(16px); z-index:5; border-bottom:1px solid var(--edge)}
@@ -134,10 +166,6 @@ main {position:relative; isolation:isolate; padding-bottom:var(--top)}
 .avatar {border-radius:50%; margin:auto; width:116px}
 .handle {display:inline-flex; align-items:center; gap:9px; font-size:19px; line-height:1.6; color:var(--ink); font-weight:700; margin-top:17px}
 .signature {margin-top:8px; color:var(--muted); line-height:1.45}
-html[lang=zh-CN] .signature {
-  font-size:20px; letter-spacing:.055em; line-height:1.45; font-weight:400;
-  color:color-mix(in srgb,var(--body) 72%,var(--blue));
-}
 html[lang=en] .signature {font-size:16px; letter-spacing:0; font-style:italic}
 .facts {
   display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:start;
@@ -163,7 +191,6 @@ html[lang=en] .facts {column-gap:7px}
 #copy .ico {width:17px; height:17px}
 #copy:hover {color:var(--blue)}
 #notice {position:absolute; right:0; bottom:calc(100% + 6px); font-size:13px; border-radius:9px; padding:7px 13px; color:var(--page); background:var(--ink); pointer-events:none; white-space:nowrap}
-#notice:lang(zh-CN) {font-size:16px}
 #notice:empty {display:none}
 
 /* Masthead */
@@ -171,7 +198,6 @@ html[lang=en] .facts {column-gap:7px}
 .intro {position:relative; display:flex; align-items:center; min-height:clamp(194px,16.8vw,235px); isolation:isolate}
 .intro-text {position:relative; padding:0 0 16px 4px; width:61%}
 .hello {font-size:clamp(19px,1.5vw,22px); font-weight:600; letter-spacing:.04em; display:flex; align-items:center; gap:13px}
-.hello:lang(zh-CN) {font-size:clamp(22px,1.5vw + 3px,25px)}
 .hello::before {content:""; width:32px; height:3px; border-radius:2px; background:var(--blue)}
 h1 {margin:8px 0 0 -.02em; white-space:nowrap; font-size:clamp(62px,5.85vw,86px); font-weight:700; line-height:1.12; letter-spacing:-.025em}
 h1 span {position:relative}
@@ -190,9 +216,10 @@ h1 svg {position:absolute; left:1%; top:100%; width:102%; height:12%; fill:var(-
 .section-title {display:flex; align-items:center; gap:18px; font-size:22px; line-height:1.35; margin-bottom:16px; font-weight:750; letter-spacing:.005em}
 .section-title::after {content:""; flex:1; height:1px; background:var(--edge)}
 .block:target .panel {border-color:color-mix(in srgb,var(--blue) 40%,var(--edge))}
-.topics {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding-block:22px 24px}
+.topics {display:grid; grid-template-columns:repeat(auto-fit,minmax(25%,1fr)); row-gap:28px; padding-block:22px 24px}
 .topic {position:relative; display:flex; flex-direction:column; align-items:center; padding-inline:7px; text-align:center}
 .topic + .topic::before {content:""; position:absolute; left:0; top:9%; height:82%; border-left:1px dashed var(--faint)}
+.topic:nth-child(4n+1)::before {content:none}
 .miniature {display:block; width:52px; height:52px; background:url(fields.svg) 0 0/400% 100% no-repeat; margin-bottom:12px}
 .models {background-position:33.333% 0}
 .embodied {background-position:66.667% 0}
@@ -200,6 +227,7 @@ h1 svg {position:absolute; left:1%; top:100%; width:102%; height:12%; fill:var(-
 [data-theme=dark] .miniature {filter:drop-shadow(0 0 .9px #d2eaff) brightness(1.22)}
 h3 {font-size:17px; font-weight:700; line-height:1.5}
 .entry {display:flex; align-items:flex-start; gap:18px; padding:24px 29px}
+.entry.panel + .entry.panel {margin-top:16px}
 .honors-list {padding-inline:clamp(16px,2vw,29px)}
 .honors-list .entry {align-items:center; padding:17px 0}
 .honors-list .entry + .entry {border-top:1px solid var(--edge)}
@@ -212,7 +240,6 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
 .role {font-size:16px; font-weight:400; margin-left:14px; color:var(--body)}
 .meta,.location {display:flex; align-items:center; white-space:nowrap}
 .meta {font-size:15px; color:var(--muted)}
-.meta:lang(zh-CN) {font-size:18px}
 .location {gap:4px}
 .location .ico {width:16px; height:16px}
 .location::after {content:""; height:.9em; width:1px; background:var(--faint); margin:0 13px 0 9px}
@@ -223,7 +250,6 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
 .toolkit {flex-wrap:wrap; align-content:center; gap:9px}
 .toolkit li {flex:1 0 20%; text-align:center; padding:6px 4px; background:var(--soft); color:var(--body); font-size:16px; font-weight:600; border-radius:8px}
 .hobby {justify-content:space-around; gap:10px; font-size:17px; font-weight:600}
-:is(h3,.hobby):lang(zh-CN) {font-size:clamp(19px,18px + .25vw,21px)}
 .billiards {width:clamp(78px,7vw,105px); overflow:visible}
 
 /* Tablet and narrow screens */
@@ -256,7 +282,6 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   .entry {gap:14px; padding:21px 23px}
   .role {margin-left:10px}
   .meta {font-size:14px}
-  .meta:lang(zh-CN) {font-size:17px}
   html[lang=en] .topic h3 {font-size:15px}
   html[lang=en] #navigation a {font-size:16px}
   h1 {font-size:5.6vw}
@@ -294,7 +319,6 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   .avatar {width:63px; margin:0; grid-row:1/3}
   .handle {margin:0; font-size:18px; justify-self:start; align-self:end}
   .signature {margin-top:2px; align-self:start}
-  html[lang=zh-CN] .signature {font-size:19px}
   #email {font-size:15px}
   .email-row {grid-area:1/2; margin:0; gap:9px}
   .facts {grid-column:1/-1; row-gap:11px; margin-top:16px; padding:17px 0 0; border-bottom:0}
@@ -317,7 +341,6 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   .paper {height:430px; background:linear-gradient(175deg,var(--sky),transparent 99%)}
   .paper::before {background-size:17px 17px}
   .hello {font-size:16px; gap:9px}
-  .hello:lang(zh-CN) {font-size:19px}
   .hello::before {width:25px; height:2px}
   h1 {font-size:9.2vw; margin-top:6px}
   .intro {padding:8px 0 10px}
@@ -327,7 +350,6 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   .avatar {width:61px; grid-column:1; grid-row:1/4}
   .handle {font-size:17px; gap:7px}
   .signature {grid-area:2/2; margin-top:2px}
-  html[lang=zh-CN] .signature {font-size:18px}
   html[lang=en] .signature {font-size:15px}
   .handle .ico,#email .ico {width:16px; height:16px}
   .email-row {grid-area:3/2; align-items:center; gap:3px}
@@ -337,9 +359,9 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   .facts dt .ico {margin-inline-end:8px}
   .section-title {font-size:19px; gap:12px}
   .block {margin-top:29px}
-  .topics {grid-template-columns:1fr 1fr; padding-block:19px; row-gap:28px; position:relative}
-  .topics::after {position:absolute; content:""; left:7%; right:7%; top:50%; border-top:1px dashed var(--faint)}
-  .topic:nth-child(3)::before {content:none}
+  .topics {grid-template-columns:repeat(auto-fit,minmax(50%,1fr)); padding-block:19px; position:relative}
+  .topics:has(> :nth-child(4):last-child)::after {position:absolute; content:""; left:7%; right:7%; top:50%; border-top:1px dashed var(--faint)}
+  .topic:nth-child(odd)::before {content:none}
   .miniature {width:41px; height:41px; margin-bottom:6px}
   h3 {font-size:16px}
   .entry {gap:13px; padding:19px}
@@ -363,16 +385,12 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   #experience:lang(zh-CN) .entry-content {display:contents}
   .flight {width:39%}
 }
-@media (max-width:440px) {
-  .entry p:lang(zh-CN) {text-indent:2em; letter-spacing:.015em}
-}
 @media (max-width:410px) {
   .profile {padding:14px; column-gap:11px}
   .avatar {width:52px}
   .facts dt .ico {margin-inline-end:6px}
   .handle {font-size:16px}
   .entry {gap:10px; padding-inline:15px}
-  .entry p:lang(zh-CN) {font-size:clamp(18px,5vw,19px)}
   .interests .panel {padding-inline:16px}
 }
 @media (max-width:365px) {
@@ -387,15 +405,11 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   #email {font-size:14px}
   html[lang=en] .facts {column-gap:5px; font-size:15px}
   .meta {font-size:13px}
-  .meta:lang(zh-CN) {font-size:16px}
-  .entry p:lang(zh-CN) {letter-spacing:-.015em}
   .location::after {margin:0 9px 0 5px}
   #email .ico {display:none}
   .toolkit li {font-size:14px}
 }
-@media (max-width:340px) {
-  .profile .facts:lang(zh-CN) {font-size:18px}
-}
+
 /* Only the contents move. Section anchors stay in the normal page flow. */
 @media (prefers-reduced-motion:no-preference) {
   .block .panel {
