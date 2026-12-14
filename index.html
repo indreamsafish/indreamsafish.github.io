@@ -17,9 +17,9 @@
       if (localStorage.getItem('lw.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=7">
+  <link rel="stylesheet" href="assets/style.css?v=8">
   <noscript><style>.tools,#copy {display:none}</style></noscript>
-  <script src="assets/site.js?v=7" defer></script>
+  <script src="assets/site.js?v=8" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -66,6 +66,7 @@
         <button id="menu" type="button" class="square" aria-controls="navigation" aria-expanded="false" aria-label="菜单" data-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
     </div>
+    <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
   </header>
 
   <main id="home">
@@ -105,17 +106,20 @@
             <p class="hello" data-en="Hello, I’m">你好，我是</p>
             <h1 id="name" lang="en">Long <span>Wang<svg viewBox="0 0 224 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q91 -3 214 7q12 2 4 5Q121 8 6 18Q-1 18 3 14Z"/></svg></span></h1>
           </div>
-          <button id="flight" class="flight" type="button" aria-label="重播纸飞机动画" data-label="Replay the paper plane animation" disabled>
-            <svg viewBox="0 0 480 350" fill="none" aria-hidden="true">
+          <div class="flight" id="flight" aria-hidden="true">
+            <svg viewBox="0 0 480 350" fill="none">
               <defs>
-                <path id="flight-route" d="M3 259c24 29 79 33 111 2s3-67-19-48c-31 27 31 71 84 3"/>
-                <mask id="trail-reveal" maskUnits="userSpaceOnUse" x="-4" y="180" width="200" height="130">
-                  <use id="trail-ink" href="#flight-route" stroke="white" stroke-width="8" stroke-linecap="round"/>
+                <path id="flight-route" d="M185 210C246 131 307 211 393 92"/>
+                <mask id="trail-reveal" maskUnits="userSpaceOnUse" x="170" y="80" width="240" height="146">
+                  <use id="trail-ink" href="#flight-route" stroke="white" stroke-width="8" stroke-dasharray="0 500"/>
                 </mask>
               </defs>
               <circle cx="288" cy="155" r="109" fill="#ffcf82"/>
               <path d="M206 226a109 109 0 0 0 187-42q-35 38-100 44T206 226" fill="#ffb260" opacity=".45"/>
-              <use href="#flight-route" mask="url(#trail-reveal)" stroke="#4774bd" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 10"/>
+              <g stroke="#4774bd" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 10">
+                <path d="M3 259c24 29 79 33 111 2s3-67-19-48c-31 27 31 71 84 3"/>
+                <use href="#flight-route" mask="url(#trail-reveal)"/>
+              </g>
               <g class="cloud">
                 <path d="M20 164c3-9 12-15 27-14 2-12 14-19 26-16 9-26 50-28 60 4 14-1 20 5 23 13 9-1 17 5 18 11-45 3-98 4-154 2Z"/>
                 <path d="M30 176h43m8 0h8" stroke="#86a9d8" stroke-width="2.4" stroke-linecap="round"/>
@@ -124,20 +128,22 @@
                 <path d="M307 242c3-11 11-16 24-16 4-14 13-19 27-16 9-33 52-31 57 1 13-1 25 5 27 17 14-1 21 5 23 13-52 3-101 4-158 1Z"/>
                 <path d="M363 254h70m-89 0h6" stroke="#86a9d8" stroke-width="2.4" stroke-linecap="round"/>
               </g>
-              <g id="glider" stroke="#193960" stroke-linejoin="round" stroke-linecap="round">
-                <path d="m121 120 290-68-159 176-36-57-31 39 8-62Z" fill="#fffdf7" stroke-width="3.5"/>
-                <path d="M193 148 411 52 206 156l-21 54Z" fill="#8dbafc" stroke-width="3"/>
-                <path d="m206 156-21 54 44-49Z" fill="#315493" stroke-width="3"/>
-                <path d="M206 156 411 52 252 228Z" fill="#f5faff" stroke-width="3.5"/>
-                <path d="m252 228-46-72L411 52 223 159Z" fill="#4783ed" stroke-width="3" />
-                <path d="m163 119 84-20m12-3 12-3m-14 108 37-41" stroke="#a5bde1" stroke-width="2.2"/>
-              </g>
-              <g id="flight-marks" stroke-linecap="round">
-                <path d="M169 161l-26 15m34-3-15 10" stroke="#193960" stroke-width="3"/>
-                <path d="m421 41 10-12m-2 25 17-3M407 31l1-10" stroke="#315493" stroke-width="2.6"/>
+              <g id="glider">
+                <g stroke="#193960" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="m121 120 290-68-159 176-36-57-31 39 8-62Z" fill="#fffdf7" stroke-width="3.5"/>
+                  <path d="M193 148 411 52 206 156l-21 54Z" fill="#8dbafc" stroke-width="3"/>
+                  <path d="m206 156-21 54 44-49Z" fill="#315493" stroke-width="3"/>
+                  <path d="M206 156 411 52 252 228Z" fill="#f5faff" stroke-width="3.5"/>
+                  <path d="m252 228-46-72L411 52 223 159Z" fill="#4783ed" stroke-width="3" />
+                  <path d="m163 119 84-20m12-3 12-3m-14 108 37-41" stroke="#a5bde1" stroke-width="2.2"/>
+                </g>
+                <g stroke-linecap="round">
+                  <path d="M169 161l-26 15m34-3-15 10" stroke="#193960" stroke-width="3"/>
+                  <path d="m421 41 10-12m-2 25 17-3M407 31l1-10" stroke="#315493" stroke-width="2.6"/>
+                </g>
               </g>
             </svg>
-          </button>
+          </div>
         </section>
 
         <section id="research" class="block research" aria-labelledby="research-title">
@@ -209,7 +215,27 @@
             <h2 class="section-title" id="hobbies-title" data-en="Hobbies">业余爱好</h2>
             <div class="hobby panel">
               <span data-en="Billiards">台球</span>
-              <img alt="" width="160" height="106" src="assets/billiards.svg">
+              <svg class="billiards" aria-hidden="true" viewBox="0 0 160 106" fill="none">
+                <g stroke="#233e67" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+                  <path stroke="#8caad0" d="M8 91h89m11 0h24M27 100h37"/>
+                  <g id="nine-ball" transform="rotate(-34 117 60)">
+                    <circle cx="117" cy="60" r="26" fill="#ffbd68"/>
+                    <path d="M95.1 46a26 26 0 0 1 43.8 0ZM95.1 74a26 26 0 0 0 43.8 0Z" fill="#fff"/>
+                    <circle cx="117" cy="60" r="10" fill="#fffffc" stroke="none"/>
+                    <path d="M120 59a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0Zm0 0c0 5-2.4 6.1-5.1 6" stroke-width="2.1"/>
+                  </g>
+                  <g id="eight-ball">
+                    <circle cx="61" cy="54" r="37" fill="#223b62"/>
+                    <path stroke="#8daedc" d="M34 43q4-12 17-16m9-1h4"/>
+                    <g transform="translate(66 52) rotate(21)">
+                      <circle r="19" fill="#faffff"/>
+                      <ellipse cy="-5.5" rx="5.6" ry="4.8" stroke-width="4"/>
+                      <ellipse cy="5" rx="6.6" ry="5.7" stroke-width="4"/>
+                    </g>
+                  </g>
+                  <path id="ball-accent" d="m15 29-9-5m19-5-7-9m19 1-2-7" stroke="#5485cd"/>
+                </g>
+              </svg>
             </div>
           </section>
         </div>

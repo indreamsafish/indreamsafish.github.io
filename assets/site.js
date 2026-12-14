@@ -25,7 +25,6 @@
     copy.title = copy.getAttribute('aria-label');
     document.querySelector('.school').href = en ? 'https://en.uestc.edu.cn/' : 'https://www.uestc.edu.cn/';
     theme.title = theme.getAttribute('aria-label');
-    flight.title = flight.getAttribute('aria-label');
     notice.textContent = '';
   }
   let en = false;
@@ -78,20 +77,78 @@
   });
   matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu(false));
 
+  // Use the native scroll position as the only animation clock.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const progress = get('reading-progress');
+  const paper = document.querySelector('.paper');
+  const route = get('flight-route');
+  const routeLength = route.getTotalLength();
+  const glider = get('glider');
+  const trail = get('trail-ink');
+  const eight = get('eight-ball');
+  const nine = get('nine-ball');
+  const accent = get('ball-accent');
+  const clamp = value => Math.min(1, Math.max(0, value));
+
+  function drawFlight(fraction) {
+    const distance = fraction * routeLength;
+    const {x, y} = route.getPointAtLength(distance);
+    const angle = 18 * Math.sin(Math.PI * fraction) - 13 * fraction;
+    const scale = 1 - .74 * fraction;
+    flight.style.setProperty('--ascent', fraction);
+    // The tail of the plane is at (185, 210) in the illustration.
+    glider.setAttribute('transform',
+      `translate(${x} ${y}) rotate(${angle}) scale(${scale}) translate(-185 -210)`);
+    trail.setAttribute('stroke-dasharray', `${distance} 500`);
+  }
+
+  function drawBilliards(fraction) {
+    // The eight ball stops at contact and transfers its motion to the nine.
+    const approach = clamp(fraction / .64);
+    const roll = clamp((fraction - .64) / .36);
+    eight.setAttribute('transform', `translate(${-24 + 17 * approach} 0) rotate(${26 * (approach - 1)} 61 54)`);
+    nine.setAttribute('transform', `translate(${12 * roll} 0) rotate(${-34 + 26 * roll} 117 60)`);
+    accent.setAttribute('opacity', clamp(roll * 3));
+  }
+
+  function updateScene(y, limit, tops, flightHeight) {
+    const moving = !reduced.matches && limit > 0;
+    const fraction = moving ? y / limit : 0;
+    progress.style.transform = `translateX(${100 * (fraction - 1)}%)`;
+    progress.style.opacity = clamp(fraction * 18);
+    paper.style.setProperty('--paper-offset', (moving ? Math.min(y * .16, 60) : 0) + 'px');
+    drawFlight(moving ? clamp(y / Math.min(flightHeight, limit)) : 0);
+
+    // Even the last card must be fully visible at the end of a short page.
+    for (let i = 1; i < sections.length; i++) {
+      const visible = innerHeight - tops[i];
+      const finish = Math.min(185, innerHeight * .25, visible + limit - y);
+      const t = moving && finish > 0 ? clamp((visible - 20) / Math.max(1, finish - 20)) : 1;
+      const eased = t * t * (3 - 2 * t);
+      sections[i].style.setProperty('--arrival', eased);
+      if (sections[i].id === 'hobbies') drawBilliards(t);
+    }
+  }
+
   let scheduled = false;
   function trackSection() {
     scheduled = false;
-    const line = header.offsetHeight + Math.min(112,innerHeight * .15);
+    const barHeight = header.offsetHeight;
+    const tops = sections.map(section => section.getBoundingClientRect().top);
+    const limit = Math.max(0, root.scrollHeight - innerHeight);
+    const y = Math.max(0, Math.min(scrollY, limit));
+    const line = barHeight + Math.min(112, innerHeight * .15);
     let active = 0;
     for (let i=1; i<sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top <= line) active = i;
+      if (tops[i] <= line) active = i;
     }
     // Near the bottom, multiple anchors can have the same scroll position.
-    if (innerHeight + scrollY >= root.scrollHeight - 3) {
+    if (y >= limit - 3) {
       const target = links.findIndex(a => a.hash === location.hash);
-      active = target > 0 && sections[target].getBoundingClientRect().top >= header.offsetHeight - 2
-        ? target : (scrollY > 0 ? links.length - 1 : 0);
+      active = target > 0 && tops[target] >= barHeight - 2
+        ? target : (y > 0 ? links.length - 1 : 0);
     }
+    updateScene(y, limit, tops, flight.offsetHeight);
     links.forEach((a,i) => {
       if (active === i) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
@@ -105,73 +162,9 @@
   for (const event of ['scroll','resize','load','hashchange']) {
     window.addEventListener(event, requestUpdate, {passive:true});
   }
+  reduced.addEventListener('change', requestUpdate);
   if ('ResizeObserver' in window) new ResizeObserver(requestUpdate).observe(document.body);
   requestUpdate();
-
-  // The paper plane and the dashed line use the same SVG path.
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const route = get('flight-route');
-  const length = route.getTotalLength();
-  let flightAnimations = [];
-  let observer;
-
-  function takeOff() {
-    if (reduced.matches || flightAnimations.some(a => a.playState === 'running')) return;
-    // Time, distance along the loop, angle of the fold, and scale.
-    const stops = [
-      [0, 0, 76, .23], [.09, .13, 42, .27], [.18, .25, 13, .29],
-      [.26, .35, -12, .27], [.34, .44, -54, .22], [.42, .52, -114, .19],
-      [.49, .58, -178, .18], [.56, .65, -239, .2], [.63, .73, -306, .25],
-      [.7, .82, -340, .37], [.78, .92, -365, .66], [.87, .985, -364, .94],
-      [.93, 1, -359, 1.025], [1, 1, -360, 1]
-    ];
-    const timing = {duration:2050, easing:'linear'};
-    const planeFrames = stops.map(([offset, distance, angle, scale]) => {
-      const {x, y} = route.getPointAtLength(distance * length);
-      const dx = distance === 1 ? 0 : x - 185;
-      const dy = distance === 1 ? 0 : y - 210;
-      return {offset, transform:`translate(${dx}px, ${dy}px) rotate(${angle}deg) scale(${scale})`};
-    });
-    const trailFrames = stops.map(([offset, distance]) => ({
-      offset, strokeDasharray:`${distance * length}px ${length + 1}px`
-    }));
-    // Keep the small plane visible at the tightest part of the loop.
-    const outlineFrames = stops.map(([offset, , , scale]) => ({
-      offset, strokeWidth:Math.max(3.5, 1.8 / scale)
-    }));
-    flightAnimations = [
-      get('glider').animate(planeFrames, timing),
-      get('glider').firstElementChild.animate(outlineFrames, timing),
-      get('trail-ink').animate(trailFrames, timing),
-      get('flight-marks').animate([
-        {opacity:0}, {offset:.86, opacity:0}, {offset:.94, opacity:1}, {opacity:1}
-      ], timing)
-    ];
-  }
-
-  function configureMotion() {
-    observer?.disconnect();
-    flight.disabled = reduced.matches || !flight.animate;
-    if (flight.disabled) {
-      flightAnimations.forEach(a => a.cancel());
-      return;
-    }
-    if (!('IntersectionObserver' in window)) return;
-    observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('appeared');
-        observer.unobserve(entry.target);
-      }
-    }, {rootMargin:'0px 0px -28px 0px'});
-    for (const block of document.querySelectorAll('.block')) {
-      if (block.getBoundingClientRect().top >= innerHeight - 28) observer.observe(block);
-    }
-  }
-  configureMotion();
-  reduced.addEventListener('change', configureMotion);
-  flight.addEventListener('click', takeOff);
-  if (!flight.disabled && flight.getBoundingClientRect().bottom > 0) takeOff();
 
   let clearMessage;
   copy.addEventListener('click', async () => {

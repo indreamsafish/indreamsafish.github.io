@@ -1,6 +1,6 @@
 @font-face {
-  font-family:"Long Cang";
-  src:url("longcang.woff2") format("woff2");
+  font-family:"WenKai Signature";
+  src:url("wenkai-signature.woff") format("woff");
   font-weight:400;
   font-display:swap;
 }
@@ -69,6 +69,16 @@ a:focus-visible,button:focus-visible {outline:3px solid var(--blue); outline-off
 
 /* Navigation */
 .bar {position:sticky; top:0; background:var(--bar); backdrop-filter:blur(16px); z-index:5; border-bottom:1px solid var(--edge)}
+.reading-track {position:absolute; inset:auto 0 -10px; height:20px; overflow:hidden; pointer-events:none}
+#reading-progress {display:block; position:relative; height:100%; opacity:0; transform:translateX(-100%)}
+#reading-progress::before {
+  content:""; position:absolute; left:0; right:23px; top:9px; height:2px;
+  background:linear-gradient(90deg,var(--blue),#7faafa);
+}
+#reading-progress::after {
+  content:""; position:absolute; right:6px; top:1px; width:20px; height:18px;
+  background:url(icon.svg) center/contain no-repeat; transform:rotate(30deg);
+}
 .bar-inner,.brand,#navigation,.tools,.language {display:flex; align-items:center}
 .bar-inner {height:var(--bar-h); justify-content:space-between; gap:40px}
 .brand {gap:11px; font-size:20px; letter-spacing:.04em; font-weight:800; white-space:nowrap}
@@ -115,9 +125,9 @@ main {position:relative; isolation:isolate; padding-bottom:var(--top)}
 .handle {display:inline-flex; align-items:center; gap:9px; font-size:19px; line-height:1.6; color:var(--ink); font-weight:700; margin-top:17px}
 .signature {margin-top:8px; color:var(--muted); line-height:1.45}
 html[lang=zh-CN] .signature {
-  font-family:"Long Cang","STXingkai","KaiTi",cursive;
-  font-size:22px; letter-spacing:.035em; line-height:1.3;
-  color:color-mix(in srgb,var(--body) 66%,var(--blue));
+  font-family:"KaiTi","楷体","Kaiti SC","STKaiti","KaiTi_GB2312","WenKai Signature",serif;
+  font-size:19px; letter-spacing:.055em; line-height:1.45; font-weight:400;
+  color:color-mix(in srgb,var(--body) 72%,var(--blue));
 }
 html[lang=en] .signature {font-size:16px; letter-spacing:0; font-style:italic}
 .facts {
@@ -155,11 +165,12 @@ html[lang=en] .facts {column-gap:7px; font-size:16px}
 h1 {margin:8px 0 0 -.02em; white-space:nowrap; font-size:clamp(62px,5.85vw,86px); font-weight:700; line-height:1.12; letter-spacing:-.025em}
 h1 span {position:relative}
 h1 svg {position:absolute; left:1%; top:100%; width:102%; height:12%; fill:var(--sun); transform:rotate(-2deg)}
-.flight {position:absolute; width:44%; max-width:383px; right:-1%; top:50%; transform:translateY(-49%); user-select:none; touch-action:manipulation}
-.flight:disabled {pointer-events:none; cursor:default; opacity:1}
+.flight {
+  position:absolute; width:44%; max-width:383px; right:-1%; top:50%;
+  transform:translateY(-49%); pointer-events:none; user-select:none;
+}
 .flight svg {display:block; width:100%; overflow:visible}
 .cloud {fill:white}
-#glider {transform-origin:185px 210px}
 [data-theme=dark] .flight {filter:saturate(.84) brightness(.93)}
 
 /* Sections */
@@ -167,16 +178,14 @@ h1 svg {position:absolute; left:1%; top:100%; width:102%; height:12%; fill:var(-
 .research {margin-top:clamp(24px,2.5vw,36px)}
 .section-title {display:flex; align-items:center; gap:18px; font-size:22px; line-height:1.35; margin-bottom:16px; font-weight:750; letter-spacing:.005em}
 .section-title::after {content:""; flex:1; height:1px; background:var(--edge)}
-.block:target .panel {animation:focus-sheet 1.1s ease-out}
-@keyframes focus-sheet {0% {border-color:var(--blue)}}
+.block:target .panel {border-color:color-mix(in srgb,var(--blue) 40%,var(--edge))}
 .topics {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding-block:22px 24px}
 .topic {position:relative; display:flex; flex-direction:column; align-items:center; padding-inline:7px; text-align:center}
 .topic + .topic::before {content:""; position:absolute; left:0; top:9%; height:82%; border-left:1px dashed var(--faint)}
-.miniature {display:block; width:52px; height:52px; background:url(fields.svg) 0 0/400% 100% no-repeat; margin-bottom:12px; transition:transform .22s ease}
+.miniature {display:block; width:52px; height:52px; background:url(fields.svg) 0 0/400% 100% no-repeat; margin-bottom:12px}
 .models {background-position:33.333% 0}
 .embodied {background-position:66.667% 0}
 .multimodal {background-position:100% 0}
-.topic:hover .miniature {transform:translateY(-3px)}
 [data-theme=dark] .miniature {filter:drop-shadow(0 0 .9px #d2eaff) brightness(1.22)}
 h3 {font-size:17px; font-weight:700; line-height:1.5}
 .entry {display:flex; align-items:flex-start; gap:18px; padding:24px 29px}
@@ -203,7 +212,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
 .toolkit {flex-wrap:wrap; align-content:center; gap:9px}
 .toolkit li {flex:1 0 20%; text-align:center; padding:6px 4px; background:var(--soft); color:var(--body); font-size:16px; font-weight:600; border-radius:8px}
 .hobby {justify-content:space-around; gap:10px; font-size:17px; font-weight:600}
-.hobby img {width:clamp(78px,7vw,105px)}
+.billiards {width:clamp(78px,7vw,105px); overflow:visible}
 
 /* Tablet and narrow screens */
 @media (max-height:790px) {
@@ -270,7 +279,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .avatar {width:63px; margin:0; grid-row:1/3}
   .handle {margin:0; font-size:18px; justify-self:start; align-self:end}
   .signature {margin-top:2px; align-self:start}
-  html[lang=zh-CN] .signature {font-size:20px}
+  html[lang=zh-CN] .signature {font-size:18px}
   #email {font-size:15px}
   .email-row {grid-area:1/2; margin:0; gap:9px}
   .facts {grid-column:1/-1; row-gap:11px; margin-top:16px; padding:17px 0 0; border-bottom:0}
@@ -302,7 +311,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .avatar {width:61px; grid-column:1; grid-row:1/4}
   .handle {font-size:17px; gap:7px}
   .signature {grid-area:2/2; margin-top:2px}
-  html[lang=zh-CN] .signature {font-size:19px}
+  html[lang=zh-CN] .signature {font-size:17px}
   html[lang=en] .signature {font-size:15px}
   .handle .ico,#email .ico {width:16px; height:16px}
   .email-row {grid-area:3/2; align-items:center; gap:3px}
@@ -325,7 +334,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .interests {grid-template-columns:1fr; gap:0}
   .interests .panel {padding:18px 20px}
   .hobby {justify-content:space-between; font-size:16px}
-  .hobby img {width:78px}
+  .billiards {width:78px}
 }
 @media (max-width:525px) {
   .bar-inner {gap:7px}
@@ -358,34 +367,21 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   #email .ico {display:none}
   .toolkit li {font-size:14px}
 }
-/* The text and illustrations are fully visible without motion. */
+/* Only the contents move. Section anchors stay in the normal page flow. */
 @media (prefers-reduced-motion:no-preference) {
-  h1 svg {animation:ink-line .55s .24s cubic-bezier(.38,.04,.24,1) backwards}
-  html[lang=zh-CN] .signature {
-    mask-image:linear-gradient(105deg,#000 46%,transparent 54%);
-    mask-size:230% 100%;
-    animation:sign .95s .12s ease-in-out backwards;
+  .block .panel {
+    opacity:calc(.35 + var(--arrival,1) * .65);
+    transform:translateY(calc(20px * (1 - var(--arrival,1))));
   }
-  .cloud {animation:drift 2.6s ease-out backwards}
-  .cloud + .cloud {--cloud-start:-22px}
-  .block.appeared {animation:arrive .48s cubic-bezier(.18,.68,.25,1) backwards}
-  .block.appeared .section-title::after {transform-origin:left; animation:extend .64s ease-out backwards}
-  .emblem,.toolkit li,.hobby img {transition:transform .26s ease, color .26s ease}
-  .flight svg {transition:translate .32s ease}
-  .flight:focus-visible svg {translate:2px -3px}
+  .block .section-title::after {transform-origin:left; transform:scaleX(var(--arrival,1))}
+  .block:focus-within .panel {opacity:1; transform:none}
+  .flight svg {transform:translateY(calc(22% * var(--ascent,0)))}
+  .cloud {transform:translateX(calc(-32px * var(--ascent,0)))}
+  .cloud + .cloud {transform:translateX(calc(24px * var(--ascent,0)))}
+  .paper::before {transform:translateY(var(--paper-offset,0px))}
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .flight:enabled:hover svg {translate:3px -4px}
-  .entry:hover .emblem {transform:rotate(-6deg) scale(1.06)}
-  .toolkit li:hover {transform:translateY(-3px); color:var(--blue)}
-  .hobby:hover img {transform:translateX(3px) rotate(3deg)}
-}
-@keyframes ink-line {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
-@keyframes sign {from {mask-position:100% 0} to {mask-position:0 0}}
-@keyframes drift {from {transform:translateX(var(--cloud-start,16px))} to {transform:translateX(0)}}
-@keyframes arrive {from {opacity:.28; transform:translateY(13px)} to {opacity:1; transform:none}}
-@keyframes extend {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
+  .reading-track {display:none}
   *,*::after,*::before {transition:none !important; animation:none !important}
 }
