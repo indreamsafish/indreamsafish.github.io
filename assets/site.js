@@ -19,7 +19,6 @@
     root.lang = en ? 'en' : 'zh-CN';
     for (const [node, zhText, enText] of strings) node.textContent = en ? enText : zhText;
     for (const [node, zhLabel, enLabel] of labels) node.setAttribute('aria-label', en ? enLabel : zhLabel);
-    document.title = en ? 'Long Wang · Personal Homepage' : 'Long Wang · 个人主页';
     lang.setAttribute('aria-pressed', String(en));
     get('chinese').setAttribute('aria-pressed', String(!en));
     copy.title = copy.getAttribute('aria-label');

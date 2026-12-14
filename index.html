@@ -17,9 +17,9 @@
       if (localStorage.getItem('lw.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=4">
   <noscript><style>.tools,#copy {display:none}</style></noscript>
-  <script src="assets/site.js?v=3" defer></script>
+  <script src="assets/site.js?v=4" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -27,6 +27,7 @@
       <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.17c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.11-.12-.3-.52-1.48.12-3.07 0 0 .97-.31 3.19 1.19a11.05 11.05 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.77.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
     </symbol>
     <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14.3A9.2 9.2 0 0 1 9.7 3.2a9 9 0 1 0 11 11.1Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
@@ -49,8 +50,10 @@
       </a>
       <nav id="navigation" aria-label="页面导航" data-label="Page navigation">
         <a href="#research" data-en="Research">研究兴趣</a>
-        <a href="#experience" data-en="Experience">经历与荣誉</a>
-        <a href="#skills" data-en="Skills &amp; hobbies">技能与爱好</a>
+        <a href="#experience" data-en="Internships">实习经历</a>
+        <a href="#honors" data-en="Honors">个人荣誉</a>
+        <a href="#skills" data-en="Skills">专业技能</a>
+        <a href="#hobbies" data-en="Hobbies">业余爱好</a>
       </nav>
       <div class="tools">
         <div class="language" role="group" aria-label="语言" data-label="Language">
@@ -70,15 +73,23 @@
       <aside id="contact" class="profile panel" aria-label="个人名片" data-label="Profile">
         <div class="identity">
           <img class="avatar" src="assets/initials.svg" width="116" height="116" alt="">
-          <a class="handle" href="https://github.com/indreamsafish" target="_blank" rel="noopener noreferrer" aria-label="GitHub @indreamsafish"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>@indreamsafish</a>
+          <a class="handle" lang="en" href="https://github.com/indreamsafish" target="_blank" rel="noopener noreferrer" aria-label="GitHub @indreamsafish"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>@indreamsafish</a>
         </div>
-        <ul class="facts">
-          <li><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><a class="school" href="https://www.uestc.edu.cn/" target="_blank" rel="noopener noreferrer"><span data-en="University of Electronic Science and Technology of China">电子科技大学</span><svg class="ico" aria-hidden="true"><use href="#i-up-right"/></svg></a></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Computer Science and Technology">计算机科学与技术</span></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span data-en="Undergraduate since 2024">2024 级本科生</span></li>
-        </ul>
+        <dl class="facts">
+          <dt><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><span data-en="School:">学校：</span></dt>
+          <dd>
+            <a class="school" href="https://www.uestc.edu.cn/" target="_blank" rel="noopener noreferrer">
+              <span data-en="University of Electronic Science and Technology of China">电子科技大学</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-up-right"/></svg>
+            </a>
+          </dd>
+          <dt><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Major:">专业：</span></dt>
+          <dd data-en="Computer Science and Technology">计算机科学与技术</dd>
+          <dt><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span data-en="Cohort:">年级：</span></dt>
+          <dd data-en="2024 (undergraduate)">2024 级本科生</dd>
+        </dl>
         <div class="email-row">
-          <a id="email" href="mailto:wanglong0832@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>wanglong0832@gmail.com</span></a>
+          <a id="email" lang="en" href="mailto:wanglong0832@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>wanglong0832@gmail.com</span></a>
           <button class="square" type="button" id="copy" aria-label="复制邮箱" data-label="Copy email address"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></button>
           <span id="notice" role="status"></span>
         </div>
@@ -88,7 +99,7 @@
         <section class="intro" id="intro" aria-labelledby="name">
           <div class="intro-text">
             <p class="hello" data-en="Hello, I’m">你好，我是</p>
-            <h1 id="name">Long <span>Wang<svg viewBox="0 0 224 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q91 -3 214 7q12 2 4 5Q121 8 6 18Q-1 18 3 14Z"/></svg></span><b>.</b></h1>
+            <h1 id="name" lang="en">Long <span>Wang<svg viewBox="0 0 224 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q91 -3 214 7q12 2 4 5Q121 8 6 18Q-1 18 3 14Z"/></svg></span><b>.</b></h1>
           </div>
           <img class="flight" src="assets/flight.svg" width="480" height="350" alt="" fetchpriority="high">
         </section>
@@ -116,41 +127,47 @@
         </section>
 
         <section id="experience" class="block" aria-labelledby="experience-title">
-          <h2 class="section-title" id="experience-title" data-en="Experience &amp; honors">经历与荣誉</h2>
-          <div class="timeline panel">
-            <article class="entry">
-              <span class="emblem"><svg class="ico" aria-hidden="true"><use href="#i-work"/></svg></span>
-              <div class="entry-content">
-                <h3><a href="https://www.agibot.com/" target="_blank" rel="noopener noreferrer" data-en="AGIBOT">智元机器人</a><span class="role" data-en="Platform Software Intern">平台软件开发实习生</span></h3>
-                <span class="date" data-en="Jul – Aug 2026">2026 年 7–8 月</span>
-                <p data-en="I helped integrate and test platform software on A3 and A3U robots.">参与 A3/A3U 具身机器人平台的软件集成与实机验证。</p>
+          <h2 class="section-title" id="experience-title" data-en="Internship experience">实习经历</h2>
+          <article class="entry panel">
+            <span class="emblem"><svg class="ico" aria-hidden="true"><use href="#i-work"/></svg></span>
+            <div class="entry-content">
+              <h3><a href="https://www.agibot.com/" target="_blank" rel="noopener noreferrer" data-en="AGIBOT">智元机器人</a><span class="role" data-en="Platform Software Intern">平台软件开发实习生</span></h3>
+              <div class="meta">
+                <span class="location"><svg class="ico" aria-hidden="true"><use href="#i-location"/></svg><span data-en="Shanghai, China">上海</span></span>
+                <span data-en="Jul–Aug 2026">2026 年 7–8 月</span>
               </div>
-            </article>
-            <article class="entry">
-              <span class="emblem award"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></span>
-              <div class="entry-content">
-                <h3 data-en="National Scholarship">国家奖学金</h3>
-                <span class="date" data-en="2024–2025 academic year">2024–2025 学年</span>
-              </div>
-            </article>
-          </div>
+              <p data-en="I helped integrate and deploy software for A3 and A3U robots and tested teleoperation and data collection.">参与远征 A3/A3U 机器人软件集成与部署，在实机上测试遥操作和数据采集功能。</p>
+            </div>
+          </article>
         </section>
 
-        <section id="skills" class="block" aria-labelledby="skills-title">
-          <h2 class="section-title" id="skills-title" data-en="Skills &amp; hobbies">技能与爱好</h2>
-          <div class="skills-grid panel">
-            <div class="toolkit">
-              <ul lang="en">
-                <li>C/C++</li><li>Python</li><li>MATLAB</li><li>Origin</li>
-                <li>HTML</li><li>CSS</li><li>JavaScript</li>
-              </ul>
+        <section id="honors" class="block" aria-labelledby="honors-title">
+          <h2 class="section-title" id="honors-title" data-en="Honors">个人荣誉</h2>
+          <article class="entry panel">
+            <span class="emblem award"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></span>
+            <div class="entry-content">
+              <h3 data-en="National Scholarship">国家奖学金</h3>
+              <span class="meta" data-en="2024–2025 academic year">2024–2025 学年</span>
             </div>
-            <div class="hobby">
+          </article>
+        </section>
+
+        <div class="interests">
+          <section id="skills" class="block" aria-labelledby="skills-title">
+            <h2 class="section-title" id="skills-title" data-en="Skills">专业技能</h2>
+            <ul class="toolkit panel" lang="en">
+              <li>C/C++</li><li>Python</li><li>MATLAB</li><li>Origin</li>
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </section>
+          <section id="hobbies" class="block" aria-labelledby="hobbies-title">
+            <h2 class="section-title" id="hobbies-title" data-en="Hobbies">业余爱好</h2>
+            <div class="hobby panel">
               <span data-en="Billiards">台球</span>
               <img alt="" width="160" height="106" src="assets/billiards.svg">
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
     </div>
   </main>
