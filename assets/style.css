@@ -55,7 +55,7 @@
 :is(.panel,.hello,.skip):lang(zh-CN) {
   font-family:var(--latin),"KaiTi","楷体","Kaiti SC","STKaiti","KaiTi_GB2312","WenKai",serif;
 }
-:is(.facts,.role,.entry p,.skip):lang(zh-CN) {font-size:17px}
+:is(.facts,.role,.entry p,.skip):lang(zh-CN) {font-size:19px}
 body,h1,h2,h3,p,ul,dl,dd {margin:0}
 body {line-height:1.55}
 ul {list-style:none; padding:0}
@@ -119,6 +119,10 @@ main {position:relative; isolation:isolate; padding-bottom:var(--top)}
   mask-image:linear-gradient(black 8%,transparent 97%);
 }
 .layout {display:grid; align-items:start; grid-template-columns:clamp(286px,24.3vw,310px) minmax(0,1fr); column-gap:var(--gap); padding-top:var(--top)}
+.layout:lang(zh-CN) {grid-template-columns:clamp(314px,26.5vw,340px) minmax(0,1fr)}
+@media (min-width:1161px) {
+  .container:lang(zh-CN) {width:min(1210px,88%)}
+}
 .panel {background:var(--sheet); border-radius:var(--radius); border:1px solid color-mix(in srgb,var(--edge) 78%,transparent); box-shadow:var(--shadow)}
 
 /* Personal card */
@@ -159,7 +163,7 @@ html[lang=en] .facts {column-gap:7px}
 #copy .ico {width:17px; height:17px}
 #copy:hover {color:var(--blue)}
 #notice {position:absolute; right:0; bottom:calc(100% + 6px); font-size:13px; border-radius:9px; padding:7px 13px; color:var(--page); background:var(--ink); pointer-events:none; white-space:nowrap}
-#notice:lang(zh-CN) {font-size:14px}
+#notice:lang(zh-CN) {font-size:16px}
 #notice:empty {display:none}
 
 /* Masthead */
@@ -167,7 +171,7 @@ html[lang=en] .facts {column-gap:7px}
 .intro {position:relative; display:flex; align-items:center; min-height:clamp(194px,16.8vw,235px); isolation:isolate}
 .intro-text {position:relative; padding:0 0 16px 4px; width:61%}
 .hello {font-size:clamp(19px,1.5vw,22px); font-weight:600; letter-spacing:.04em; display:flex; align-items:center; gap:13px}
-.hello:lang(zh-CN) {font-size:clamp(20px,1.5vw + 1px,23px)}
+.hello:lang(zh-CN) {font-size:clamp(22px,1.5vw + 3px,25px)}
 .hello::before {content:""; width:32px; height:3px; border-radius:2px; background:var(--blue)}
 h1 {margin:8px 0 0 -.02em; white-space:nowrap; font-size:clamp(62px,5.85vw,86px); font-weight:700; line-height:1.12; letter-spacing:-.025em}
 h1 span {position:relative}
@@ -208,7 +212,7 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
 .role {font-size:16px; font-weight:400; margin-left:14px; color:var(--body)}
 .meta,.location {display:flex; align-items:center; white-space:nowrap}
 .meta {font-size:15px; color:var(--muted)}
-.meta:lang(zh-CN) {font-size:16px}
+.meta:lang(zh-CN) {font-size:18px}
 .location {gap:4px}
 .location .ico {width:16px; height:16px}
 .location::after {content:""; height:.9em; width:1px; background:var(--faint); margin:0 13px 0 9px}
@@ -219,7 +223,7 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
 .toolkit {flex-wrap:wrap; align-content:center; gap:9px}
 .toolkit li {flex:1 0 20%; text-align:center; padding:6px 4px; background:var(--soft); color:var(--body); font-size:16px; font-weight:600; border-radius:8px}
 .hobby {justify-content:space-around; gap:10px; font-size:17px; font-weight:600}
-:is(h3,.hobby):lang(zh-CN) {font-size:clamp(17px,16px + .25vw,19px)}
+:is(h3,.hobby):lang(zh-CN) {font-size:clamp(19px,18px + .25vw,21px)}
 .billiards {width:clamp(78px,7vw,105px); overflow:visible}
 
 /* Tablet and narrow screens */
@@ -252,7 +256,7 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   .entry {gap:14px; padding:21px 23px}
   .role {margin-left:10px}
   .meta {font-size:14px}
-  .meta:lang(zh-CN) {font-size:15px}
+  .meta:lang(zh-CN) {font-size:17px}
   html[lang=en] .topic h3 {font-size:15px}
   html[lang=en] #navigation a {font-size:16px}
   h1 {font-size:5.6vw}
@@ -262,6 +266,7 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   #navigation {gap:20px}
   .flight {width:43%}
   #experience .entry-content {grid-template-columns:1fr; gap:5px}
+  .interests:lang(zh-CN) .toolkit {padding-inline:15px}
   .hobby {flex-direction:column; gap:0}
 }
 @media (max-width:900px) {
@@ -312,7 +317,7 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   .paper {height:430px; background:linear-gradient(175deg,var(--sky),transparent 99%)}
   .paper::before {background-size:17px 17px}
   .hello {font-size:16px; gap:9px}
-  .hello:lang(zh-CN) {font-size:17px}
+  .hello:lang(zh-CN) {font-size:19px}
   .hello::before {width:25px; height:2px}
   h1 {font-size:9.2vw; margin-top:6px}
   .intro {padding:8px 0 10px}
@@ -358,13 +363,16 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   #experience:lang(zh-CN) .entry-content {display:contents}
   .flight {width:39%}
 }
+@media (max-width:440px) {
+  .entry p:lang(zh-CN) {text-indent:2em; letter-spacing:.015em}
+}
 @media (max-width:410px) {
   .profile {padding:14px; column-gap:11px}
   .avatar {width:52px}
   .facts dt .ico {margin-inline-end:6px}
   .handle {font-size:16px}
   .entry {gap:10px; padding-inline:15px}
-  .entry p:lang(zh-CN) {font-size:clamp(16px,4.4vw,17px); letter-spacing:-.035em}
+  .entry p:lang(zh-CN) {font-size:clamp(18px,5vw,19px)}
   .interests .panel {padding-inline:16px}
 }
 @media (max-width:365px) {
@@ -379,10 +387,14 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   #email {font-size:14px}
   html[lang=en] .facts {column-gap:5px; font-size:15px}
   .meta {font-size:13px}
-  .meta:lang(zh-CN) {font-size:14px}
+  .meta:lang(zh-CN) {font-size:16px}
+  .entry p:lang(zh-CN) {letter-spacing:-.015em}
   .location::after {margin:0 9px 0 5px}
   #email .ico {display:none}
   .toolkit li {font-size:14px}
+}
+@media (max-width:340px) {
+  .profile .facts:lang(zh-CN) {font-size:18px}
 }
 /* Only the contents move. Section anchors stay in the normal page flow. */
 @media (prefers-reduced-motion:no-preference) {
