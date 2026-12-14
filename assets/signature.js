@@ -36,9 +36,13 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ns = 'http://www.w3.org/2000/svg';
+  const speed = 1.8;
   let finish;
+  let pending;
 
   function reset() {
+    pending?.disconnect();
+    pending = null;
     if (finish) finish.onfinish = null;
     signature.style.removeProperty('mask-image');
     mask.replaceChildren();
@@ -47,7 +51,7 @@
 
   function write() {
     reset();
-    if (reduced.matches || signature.disabled) return;
+    if (reduced.matches) return;
     const text = signature.textContent;
     const style = getComputedStyle(signature);
     const size = parseFloat(style.fontSize);
@@ -56,6 +60,7 @@
     const range = document.createRange();
     let offset = 0;
     let delay = 0;
+    const timing = duration => ({duration: duration / speed, delay: delay / speed, fill: 'both'});
     for (const letter of text) {
       range.setStart(signature.firstChild, offset);
       offset += letter.length;
@@ -82,7 +87,7 @@
           {strokeDashoffset:1, opacity:0},
           {strokeDashoffset:1, opacity:1, offset:.04},
           {strokeDashoffset:0, opacity:1}
-        ], {duration, delay, fill:'both', easing:'ease-in-out'});
+        ], {...timing(duration), easing:'ease-in-out'});
         delay += duration + 7;
       }
 
@@ -95,7 +100,7 @@
       ink.setAttribute('stroke', 'none');
       mask.append(ink);
       const duration = strokes[letter] ? (latin ? 25 : 38) : 165;
-      finish = ink.animate({opacity:[0,1]}, {duration, delay, fill:'both'});
+      finish = ink.animate({opacity:[0,1]}, timing(duration));
       delay += duration + (latin ? 0 : 26);
       if (letter === '记') delay += 105;
     }
@@ -104,18 +109,27 @@
     finish.onfinish = reset;
   }
 
-  function refresh() {
-    reset();
-    signature.disabled = reduced.matches;
-    const en = document.documentElement.lang === 'en';
-    signature.title = reduced.matches ? '' : en ? 'Replay handwriting' : '点击重播书写动画';
-    if (!reduced.matches) write();
-  }
+  const home = document.querySelector('.brand[href="#home"]');
+  home?.addEventListener('click', event => {
+    if (reduced.matches || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || event.button !== 0) return;
 
-  signature.addEventListener('click', write);
-  // The language switch updates the text in place.
-  new MutationObserver(refresh).observe(signature, {childList:true});
-  reduced.addEventListener('change', refresh);
+    // Keep the native anchor scroll. On phones, wait until the signature is back in view.
+    const top = home.closest('.bar').getBoundingClientRect().bottom;
+    if (signature.getBoundingClientRect().top >= top || !('IntersectionObserver' in window)) {
+      write();
+      return;
+    }
+    reset();
+    pending = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) write();
+    }, {rootMargin:`-${top}px 0px 0px`});
+    pending.observe(signature);
+  });
+
+  // Changing language or enabling reduced motion leaves the full text visible.
+  new MutationObserver(reset).observe(signature, {childList:true});
+  reduced.addEventListener('change', reset);
   // Mobile browsers also resize when the address bar collapses.
   let viewportWidth = innerWidth;
   window.addEventListener('resize', () => {
@@ -123,5 +137,5 @@
     viewportWidth = innerWidth;
   });
   window.addEventListener('beforeprint', reset);
-  refresh();
+  write();
 })();

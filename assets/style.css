@@ -168,7 +168,6 @@ main {position:relative; isolation:isolate; padding-bottom:var(--top)}
 .avatar {border-radius:50%; margin:auto; width:116px}
 .handle {display:inline-flex; align-items:center; gap:9px; font-size:19px; line-height:1.6; color:var(--ink); font-weight:700; margin-top:17px}
 .signature {display:block; width:fit-content; margin:8px auto 0; color:var(--muted); line-height:1.45; user-select:text}
-.signature:disabled {opacity:1; cursor:text}
 html[lang=en] .signature {font-size:16px; letter-spacing:0; font-style:italic}
 .facts {
   display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:start;
