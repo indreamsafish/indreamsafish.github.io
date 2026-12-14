@@ -8,7 +8,8 @@
 
 | 想改什么 | 在文件中搜索 | 怎么改 |
 | --- | --- | --- |
-| 签名、学校、专业、年级和城市 | `id="contact"` | 修改中英文。学校的中文网址在 `href`，英文网址在 `data-href-en`。 |
+| 签名 | `class="signature"` | 修改中文和 `data-en` 中的英文即可。[书写动画](assets/signature.js) 中未设置笔画的字会依次淡入。点击签名可以重播，系统开启“减少动态效果”时直接显示全文。 |
+| 学校、专业、年级和城市 | `id="contact"` | 修改中英文。学校的中文网址在 `href`，英文网址在 `data-href-en`。 |
 | 联系方式 | `id="email"` 或 `class="handle"` | 同步更新链接地址和显示文字。 |
 | 研究方向 | `id="research"` | 复制完整的 `<li class="topic">` 区块，修改中英文和图标。 |
 | 实习 | `id="experience"` | 复制一个完整的 `<article>…</article>`，把最新经历放在前面。 |

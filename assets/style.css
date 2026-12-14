@@ -167,7 +167,8 @@ main {position:relative; isolation:isolate; padding-bottom:var(--top)}
 }
 .avatar {border-radius:50%; margin:auto; width:116px}
 .handle {display:inline-flex; align-items:center; gap:9px; font-size:19px; line-height:1.6; color:var(--ink); font-weight:700; margin-top:17px}
-.signature {margin-top:8px; color:var(--muted); line-height:1.45}
+.signature {display:block; width:fit-content; margin:8px auto 0; color:var(--muted); line-height:1.45; user-select:text}
+.signature:disabled {opacity:1; cursor:text}
 html[lang=en] .signature {font-size:16px; letter-spacing:0; font-style:italic}
 .facts {
   display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:start;
@@ -324,7 +325,7 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
   .identity {display:grid; grid-template-columns:auto 1fr; column-gap:16px; text-align:left}
   .avatar {width:63px; margin:0; grid-row:1/3}
   .handle {margin:0; font-size:18px; justify-self:start; align-self:end}
-  .signature {margin-top:2px; align-self:start}
+  .signature {margin:2px 0 0; align-self:start; justify-self:start}
   #email {font-size:15px}
   .email-row {grid-area:1/2; margin:0; gap:9px}
   .facts {grid-column:1/-1; row-gap:11px; margin-top:16px; padding:17px 0 0; border-bottom:0}
