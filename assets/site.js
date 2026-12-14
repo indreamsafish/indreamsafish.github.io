@@ -3,6 +3,7 @@
   const root = document.documentElement;
   const lang = get('language');
   const theme = get('theme');
+  const flight = get('flight');
   const copy = get('copy');
   const notice = get('notice');
   const use = copy.querySelector('use');
@@ -24,6 +25,7 @@
     copy.title = copy.getAttribute('aria-label');
     document.querySelector('.school').href = en ? 'https://en.uestc.edu.cn/' : 'https://www.uestc.edu.cn/';
     theme.title = theme.getAttribute('aria-label');
+    flight.title = flight.getAttribute('aria-label');
     notice.textContent = '';
   }
   let en = false;
@@ -105,6 +107,71 @@
   }
   if ('ResizeObserver' in window) new ResizeObserver(requestUpdate).observe(document.body);
   requestUpdate();
+
+  // The paper plane and the dashed line use the same SVG path.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const route = get('flight-route');
+  const length = route.getTotalLength();
+  let flightAnimations = [];
+  let observer;
+
+  function takeOff() {
+    if (reduced.matches || flightAnimations.some(a => a.playState === 'running')) return;
+    // Time, distance along the loop, angle of the fold, and scale.
+    const stops = [
+      [0, 0, 76, .23], [.09, .13, 42, .27], [.18, .25, 13, .29],
+      [.26, .35, -12, .27], [.34, .44, -54, .22], [.42, .52, -114, .19],
+      [.49, .58, -178, .18], [.56, .65, -239, .2], [.63, .73, -306, .25],
+      [.7, .82, -340, .37], [.78, .92, -365, .66], [.87, .985, -364, .94],
+      [.93, 1, -359, 1.025], [1, 1, -360, 1]
+    ];
+    const timing = {duration:2050, easing:'linear'};
+    const planeFrames = stops.map(([offset, distance, angle, scale]) => {
+      const {x, y} = route.getPointAtLength(distance * length);
+      const dx = distance === 1 ? 0 : x - 185;
+      const dy = distance === 1 ? 0 : y - 210;
+      return {offset, transform:`translate(${dx}px, ${dy}px) rotate(${angle}deg) scale(${scale})`};
+    });
+    const trailFrames = stops.map(([offset, distance]) => ({
+      offset, strokeDasharray:`${distance * length}px ${length + 1}px`
+    }));
+    // Keep the small plane visible at the tightest part of the loop.
+    const outlineFrames = stops.map(([offset, , , scale]) => ({
+      offset, strokeWidth:Math.max(3.5, 1.8 / scale)
+    }));
+    flightAnimations = [
+      get('glider').animate(planeFrames, timing),
+      get('glider').firstElementChild.animate(outlineFrames, timing),
+      get('trail-ink').animate(trailFrames, timing),
+      get('flight-marks').animate([
+        {opacity:0}, {offset:.86, opacity:0}, {offset:.94, opacity:1}, {opacity:1}
+      ], timing)
+    ];
+  }
+
+  function configureMotion() {
+    observer?.disconnect();
+    flight.disabled = reduced.matches || !flight.animate;
+    if (flight.disabled) {
+      flightAnimations.forEach(a => a.cancel());
+      return;
+    }
+    if (!('IntersectionObserver' in window)) return;
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('appeared');
+        observer.unobserve(entry.target);
+      }
+    }, {rootMargin:'0px 0px -28px 0px'});
+    for (const block of document.querySelectorAll('.block')) {
+      if (block.getBoundingClientRect().top >= innerHeight - 28) observer.observe(block);
+    }
+  }
+  configureMotion();
+  reduced.addEventListener('change', configureMotion);
+  flight.addEventListener('click', takeOff);
+  if (!flight.disabled && flight.getBoundingClientRect().bottom > 0) takeOff();
 
   let clearMessage;
   copy.addEventListener('click', async () => {

@@ -1,3 +1,9 @@
+@font-face {
+  font-family:"Long Cang";
+  src:url("longcang.woff2") format("woff2");
+  font-weight:400;
+  font-display:swap;
+}
 :root {
   --page: #f5f8fc;
   --sky: #e4efff;
@@ -107,7 +113,12 @@ main {position:relative; isolation:isolate; padding-bottom:var(--top)}
 }
 .avatar {border-radius:50%; margin:auto; width:116px}
 .handle {display:inline-flex; align-items:center; gap:9px; font-size:19px; line-height:1.6; color:var(--ink); font-weight:700; margin-top:17px}
-.signature {margin-top:7px; color:var(--muted); font-size:14px; line-height:1.55; letter-spacing:.08em}
+.signature {margin-top:8px; color:var(--muted); line-height:1.45}
+html[lang=zh-CN] .signature {
+  font-family:"Long Cang","STXingkai","KaiTi",cursive;
+  font-size:22px; letter-spacing:.035em; line-height:1.3;
+  color:color-mix(in srgb,var(--body) 66%,var(--blue));
+}
 html[lang=en] .signature {font-size:16px; letter-spacing:0; font-style:italic}
 .facts {
   display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:start;
@@ -144,7 +155,11 @@ html[lang=en] .facts {column-gap:7px; font-size:16px}
 h1 {margin:8px 0 0 -.02em; white-space:nowrap; font-size:clamp(62px,5.85vw,86px); font-weight:700; line-height:1.12; letter-spacing:-.025em}
 h1 span {position:relative}
 h1 svg {position:absolute; left:1%; top:100%; width:102%; height:12%; fill:var(--sun); transform:rotate(-2deg)}
-.flight {position:absolute; width:44%; max-width:383px; right:-1%; top:50%; transform:translateY(-49%); z-index:-1; user-select:none; pointer-events:none}
+.flight {position:absolute; width:44%; max-width:383px; right:-1%; top:50%; transform:translateY(-49%); user-select:none; touch-action:manipulation}
+.flight:disabled {pointer-events:none; cursor:default; opacity:1}
+.flight svg {display:block; width:100%; overflow:visible}
+.cloud {fill:white}
+#glider {transform-origin:185px 210px}
 [data-theme=dark] .flight {filter:saturate(.84) brightness(.93)}
 
 /* Sections */
@@ -255,6 +270,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .avatar {width:63px; margin:0; grid-row:1/3}
   .handle {margin:0; font-size:18px; justify-self:start; align-self:end}
   .signature {margin-top:2px; align-self:start}
+  html[lang=zh-CN] .signature {font-size:20px}
   #email {font-size:15px}
   .email-row {grid-area:1/2; margin:0; gap:9px}
   .facts {grid-column:1/-1; row-gap:11px; margin-top:16px; padding:17px 0 0; border-bottom:0}
@@ -285,7 +301,8 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .identity {display:contents}
   .avatar {width:61px; grid-column:1; grid-row:1/4}
   .handle {font-size:17px; gap:7px}
-  .signature {grid-area:2/2; margin-top:1px; font-size:13px}
+  .signature {grid-area:2/2; margin-top:2px}
+  html[lang=zh-CN] .signature {font-size:19px}
   html[lang=en] .signature {font-size:15px}
   .handle .ico,#email .ico {width:16px; height:16px}
   .email-row {grid-area:3/2; align-items:center; gap:3px}
@@ -341,6 +358,33 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   #email .ico {display:none}
   .toolkit li {font-size:14px}
 }
+/* The text and illustrations are fully visible without motion. */
+@media (prefers-reduced-motion:no-preference) {
+  h1 svg {animation:ink-line .55s .24s cubic-bezier(.38,.04,.24,1) backwards}
+  html[lang=zh-CN] .signature {
+    mask-image:linear-gradient(105deg,#000 46%,transparent 54%);
+    mask-size:230% 100%;
+    animation:sign .95s .12s ease-in-out backwards;
+  }
+  .cloud {animation:drift 2.6s ease-out backwards}
+  .cloud + .cloud {--cloud-start:-22px}
+  .block.appeared {animation:arrive .48s cubic-bezier(.18,.68,.25,1) backwards}
+  .block.appeared .section-title::after {transform-origin:left; animation:extend .64s ease-out backwards}
+  .emblem,.toolkit li,.hobby img {transition:transform .26s ease, color .26s ease}
+  .flight svg {transition:translate .32s ease}
+  .flight:focus-visible svg {translate:2px -3px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .flight:enabled:hover svg {translate:3px -4px}
+  .entry:hover .emblem {transform:rotate(-6deg) scale(1.06)}
+  .toolkit li:hover {transform:translateY(-3px); color:var(--blue)}
+  .hobby:hover img {transform:translateX(3px) rotate(3deg)}
+}
+@keyframes ink-line {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+@keyframes sign {from {mask-position:100% 0} to {mask-position:0 0}}
+@keyframes drift {from {transform:translateX(var(--cloud-start,16px))} to {transform:translateX(0)}}
+@keyframes arrive {from {opacity:.28; transform:translateY(13px)} to {opacity:1; transform:none}}
+@keyframes extend {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
   *,*::after,*::before {transition:none !important; animation:none !important}
