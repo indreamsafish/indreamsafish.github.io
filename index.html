@@ -16,18 +16,25 @@
     try {
       if (localStorage.getItem('lw.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
+
+    // A versioned link can be opened while the browser still has an older homepage cached.
+    if (location.protocol !== 'file:' && new URLSearchParams(location.search).has('v')) {
+      window.addEventListener('load', () => {
+        for (const path of ['./', 'index.html']) fetch(path, {cache:'reload'}).catch(() => {});
+      }, {once:true});
+    }
   </script>
   <link rel="stylesheet" href="assets/style.css?v=15">
   <noscript><style>.tools,#copy {display:none}</style></noscript>
   <script src="assets/site.js?v=13" defer></script>
-  <script src="assets/signature.js?v=2" defer></script>
+  <script src="assets/signature.js?v=16" defer></script>
 </head>
 <body>
   <!-- 中文直接写在标签内，英文写在同一标签的 data-en 中。插图定义放在页面末尾。 -->
   <a class="skip" href="#intro" data-en="Skip to introduction">跳到简介</a>
   <header class="bar">
     <div class="container bar-inner">
-      <a class="brand" href="#home" aria-current="location">
+      <a class="brand" id="home-link" href="#home" aria-current="location">
         <img src="assets/icon.svg?v=2" width="44" height="36" alt="">
         <span data-en="Homepage">个人主页</span>
       </a>

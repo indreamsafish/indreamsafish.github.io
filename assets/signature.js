@@ -36,7 +36,7 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ns = 'http://www.w3.org/2000/svg';
-  const speed = 1.8;
+  const speed = 2.5;
   let finish;
   let pending;
 
@@ -109,7 +109,7 @@
     finish.onfinish = reset;
   }
 
-  const home = document.querySelector('.brand[href="#home"]');
+  const home = document.getElementById('home-link') || document.querySelector('.bar .brand');
   home?.addEventListener('click', event => {
     if (reduced.matches || event.defaultPrevented || event.ctrlKey || event.metaKey ||
         event.shiftKey || event.altKey || event.button !== 0) return;
