@@ -109,11 +109,12 @@ main {position:relative; isolation:isolate; padding-bottom:var(--top)}
 .handle {display:inline-flex; align-items:center; gap:9px; font-size:19px; line-height:1.6; color:var(--ink); font-weight:700; margin-top:17px}
 .facts {
   display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:start;
-  row-gap:19px; margin-top:26px; padding:25px 0; border-block:1px dashed var(--faint);
+  row-gap:15px; margin-top:23px; padding:22px 0; border-block:1px dashed var(--faint);
   color:var(--body); text-align:left; font-size:15px; line-height:1.5;
 }
 .facts dt,.school {display:flex; align-items:flex-start}
 .facts dt {gap:10px; font-weight:600; color:var(--ink)}
+html[lang=en] .facts dd {text-wrap:balance}
 .facts .ico {height:1.5em; color:var(--muted)}
 .school {gap:5px; width:fit-content; max-width:100%}
 .school span {text-wrap:balance}
@@ -138,7 +139,6 @@ html[lang=en] .facts {column-gap:7px; font-size:16px}
 h1 {margin:8px 0 0 -.02em; white-space:nowrap; font-size:clamp(62px,5.85vw,86px); font-weight:700; line-height:1.12; letter-spacing:-.025em}
 h1 span {position:relative}
 h1 svg {position:absolute; left:1%; top:100%; width:102%; height:12%; fill:var(--sun); transform:rotate(-2deg)}
-h1 b {color:var(--blue); font-weight:800}
 .flight {position:absolute; width:44%; max-width:383px; right:-1%; top:50%; transform:translateY(-49%); z-index:-1; user-select:none; pointer-events:none}
 [data-theme=dark] .flight {filter:saturate(.84) brightness(.93)}
 
@@ -160,7 +160,10 @@ h1 b {color:var(--blue); font-weight:800}
 [data-theme=dark] .miniature {filter:drop-shadow(0 0 .9px #d2eaff) brightness(1.22)}
 h3 {font-size:17px; font-weight:700; line-height:1.5}
 .entry {display:flex; align-items:flex-start; gap:18px; padding:24px 29px}
-#honors .entry {align-items:center; padding-block:20px}
+.honors-list {padding-inline:clamp(16px,2vw,29px)}
+.honors-list .entry {align-items:center; padding:17px 0}
+.honors-list .entry + .entry {border-top:1px solid var(--edge)}
+.honors-list h3 {text-wrap:balance}
 .emblem {width:44px; height:44px; display:grid; place-items:center; flex:none; color:var(--blue); background:var(--soft); border-radius:14px}
 .emblem .ico {width:22px; height:22px}
 .award {background:#fff3db; color:#b3620b}
@@ -183,7 +186,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
 .hobby img {width:clamp(78px,7vw,105px)}
 
 /* Tablet and narrow screens */
-@media (max-height:650px) {
+@media (max-height:790px) {
   .profile {position:static}
 }
 @media (min-width:901px) and (max-width:1260px) {
@@ -201,7 +204,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .brand img {width:37px}
   .profile {padding:28px 20px 20px}
   .avatar {width:99px}
-  .facts {row-gap:16px; margin-top:19px; padding-block:20px; font-size:14px}
+  .facts {row-gap:13px; margin-top:19px; padding-block:20px; font-size:14px}
   .email-row {margin-top:14px}
   .miniature {width:46px; height:46px}
   .interests {gap:18px}
