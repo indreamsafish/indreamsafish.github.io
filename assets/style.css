@@ -1,6 +1,6 @@
 @font-face {
-  font-family:"WenKai Signature";
-  src:url("wenkai-signature.woff") format("woff");
+  font-family:"WenKai";
+  src:url("wenkai-zh.woff") format("woff");
   font-weight:400;
   font-display:swap;
 }
@@ -26,8 +26,9 @@
   color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--bar-h) + 27px);
-  --roman: "Times New Roman", Times, "Liberation Serif", "Noto Serif", serif;
-  font-family: "Times New Roman", Times, "Liberation Serif", "Noto Serif", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", serif;
+  --latin: "Times New Roman", Times, "Liberation Serif", "Noto Serif";
+  --roman: var(--latin), serif;
+  font-family: var(--latin), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", serif;
   color: var(--ink);
   background: var(--page);
   -webkit-text-size-adjust: 100%;
@@ -50,6 +51,10 @@
 }
 *,*::after,*::before {box-sizing:border-box}
 [lang=en] {font-family:var(--roman)}
+/* Keep the navigation and section headings in their original typeface. */
+:is(.panel,.hello,.skip):lang(zh-CN) {
+  font-family:var(--latin),"KaiTi","楷体","Kaiti SC","STKaiti","KaiTi_GB2312","WenKai",serif;
+}
 body,h1,h2,h3,p,ul,dl,dd {margin:0}
 body {line-height:1.55}
 ul {list-style:none; padding:0}
@@ -125,7 +130,6 @@ main {position:relative; isolation:isolate; padding-bottom:var(--top)}
 .handle {display:inline-flex; align-items:center; gap:9px; font-size:19px; line-height:1.6; color:var(--ink); font-weight:700; margin-top:17px}
 .signature {margin-top:8px; color:var(--muted); line-height:1.45}
 html[lang=zh-CN] .signature {
-  font-family:"KaiTi","楷体","Kaiti SC","STKaiti","KaiTi_GB2312","WenKai Signature",serif;
   font-size:19px; letter-spacing:.055em; line-height:1.45; font-weight:400;
   color:color-mix(in srgb,var(--body) 72%,var(--blue));
 }
@@ -133,7 +137,7 @@ html[lang=en] .signature {font-size:16px; letter-spacing:0; font-style:italic}
 .facts {
   display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:start;
   row-gap:15px; margin-top:20px; padding:22px 0; border-block:1px dashed var(--faint);
-  color:var(--body); text-align:left; font-size:15px; line-height:1.5;
+  color:var(--body); text-align:left; font-size:16px; line-height:1.5;
 }
 .facts dt,.school {display:flex; align-items:flex-start}
 .facts dt {font-weight:600; color:var(--ink)}
@@ -145,7 +149,7 @@ html[lang=en] .facts dd {text-wrap:balance}
 .school {gap:5px; width:fit-content; max-width:100%}
 .school span {text-wrap:balance}
 .school .ico {width:13px}
-html[lang=en] .facts {column-gap:7px; font-size:16px}
+html[lang=en] .facts {column-gap:7px}
 .handle:hover,.facts a:hover,.entry a:hover,#email:hover {color:var(--blue)}
 .email-row {display:flex; align-items:center; justify-content:space-between; gap:6px; position:relative; margin-top:18px}
 #email {display:flex; align-items:center; gap:9px; color:var(--blue); font-size:16px; font-weight:600}
@@ -198,20 +202,20 @@ h3 {font-size:17px; font-weight:700; line-height:1.5}
 .award {background:#fff3db; color:#b3620b}
 [data-theme=dark] .award {background:#493930; color:#ffbf68}
 .entry-content {flex:1; display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:8px 12px}
-.role {font-size:15px; font-weight:400; margin-left:14px; color:var(--body)}
+.role {font-size:16px; font-weight:400; margin-left:14px; color:var(--body)}
 .meta,.location {display:flex; align-items:center; white-space:nowrap}
 .meta {font-size:15px; color:var(--muted)}
 .location {gap:4px}
 .location .ico {width:16px; height:16px}
 .location::after {content:""; height:.9em; width:1px; background:var(--faint); margin:0 13px 0 9px}
-.entry p {grid-column:1/-1; color:var(--body); font-size:15px; line-height:1.75; text-wrap:balance}
-html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
+.entry p {grid-column:1/-1; color:var(--body); font-size:16px; line-height:1.75; text-wrap:balance}
 .interests {display:grid; grid-template-columns:1.65fr 1fr; gap:24px}
 .interests .block {display:flex; flex-direction:column}
 .interests .panel {flex:1; display:flex; align-items:center; padding:20px 26px}
 .toolkit {flex-wrap:wrap; align-content:center; gap:9px}
 .toolkit li {flex:1 0 20%; text-align:center; padding:6px 4px; background:var(--soft); color:var(--body); font-size:16px; font-weight:600; border-radius:8px}
 .hobby {justify-content:space-around; gap:10px; font-size:17px; font-weight:600}
+:is(h3,.hobby):lang(zh-CN) {font-size:clamp(16px,15px + .25vw,18px)}
 .billiards {width:clamp(78px,7vw,105px); overflow:visible}
 
 /* Tablet and narrow screens */
@@ -233,7 +237,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .brand img {width:37px}
   .profile {padding:28px 20px 20px}
   .avatar {width:99px}
-  .facts {row-gap:13px; margin-top:19px; padding-block:20px; font-size:14px}
+  .facts {row-gap:13px; margin-top:19px; padding-block:20px}
   .email-row {margin-top:14px}
   .miniature {width:46px; height:46px}
   .interests {gap:18px}
@@ -241,8 +245,8 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   .toolkit {gap:7px}
   .toolkit li {font-size:15px}
   .entry {gap:14px; padding:21px 23px}
-  .role {font-size:14px; margin-left:10px}
-  .entry p,.meta {font-size:14px}
+  .role {margin-left:10px}
+  .meta {font-size:14px}
   html[lang=en] .topic h3 {font-size:15px}
   html[lang=en] #navigation a {font-size:16px}
   h1 {font-size:5.6vw}
@@ -341,6 +345,10 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   html[lang=en] .brand {font-size:15px; line-height:1.12}
   .role {margin-left:0; display:block; margin-top:2px}
   #honors .entry-content {grid-template-columns:1fr; gap:3px}
+  /* Let the Chinese description use the full card width below the icon. */
+  #experience:lang(zh-CN) .entry {display:grid; grid-template-columns:auto minmax(0,1fr); row-gap:5px}
+  #experience:lang(zh-CN) .emblem {grid-row:span 2}
+  #experience:lang(zh-CN) .entry-content {display:contents}
   .flight {width:39%}
 }
 @media (max-width:410px) {
@@ -363,6 +371,7 @@ html[lang=en] .entry p,html[lang=en] .role {font-size:16px}
   #email {font-size:14px}
   html[lang=en] .facts {column-gap:5px; font-size:15px}
   .meta {font-size:13px}
+  .entry p:lang(zh-CN) {font-size:15px}
   .location::after {margin:0 9px 0 5px}
   #email .ico {display:none}
   .toolkit li {font-size:14px}
